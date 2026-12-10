@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nektara — Madu Murni Nusantara & Jurnal Lebah</title>
+    <title>Alam Lebah — Madu Murni Nusantara & Jurnal Lebah</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -28,18 +28,22 @@
                         cream: '#FDFBF7',
                     },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['var(--font-heading)', 'serif'],
+                        sans: ['var(--font-body)', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
+        :root {
+            --font-heading: 'Fraunces';
+            --font-body: 'Plus Jakarta Sans';
+        }
         body {
             background-color: #FDFBF7;
             color: #451A03;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: var(--font-body), sans-serif;
         }
         .honeycomb-bg {
             background-image: radial-gradient(#D97706 1px, transparent 1px);
@@ -75,7 +79,7 @@
                     </svg>
                 </div>
                 <div>
-                    <span class="font-serif text-2xl font-bold tracking-tight text-honey-950 block leading-none">Nektara</span>
+                    <span class="font-serif text-2xl font-bold tracking-tight text-honey-950 block leading-none">Alam Lebah</span>
                     <span class="text-[11px] uppercase tracking-widest text-honey-700 font-semibold">Madu Murni Nusantara</span>
                 </div>
             </a>
@@ -118,7 +122,7 @@
                         Kemurnian Nektar Hutan Tropis <span class="text-honey-600 italic">Langsung ke Meja Anda.</span>
                     </h1>
                     <p class="text-base sm:text-lg text-honey-900/80 max-w-2xl leading-relaxed">
-                        Dipanen secara etis dari pedalaman Sumbawa, hutan Akasia Riau, hingga lebah liar tanpa sengat. Temukan khasiat alami madu murni sekaligus pelajari literasi perlebahan di Jurnal Nektara.
+                        Dipanen secara etis dari pedalaman Sumbawa, hutan Akasia Riau, hingga lebah liar tanpa sengat. Temukan khasiat alami madu murni sekaligus pelajari literasi perlebahan di Jurnal Alam Lebah.
                     </p>
                     <div class="flex flex-wrap items-center gap-4 pt-2">
                         <a href="#katalog" class="px-7 py-3.5 rounded-full bg-honey-600 hover:bg-honey-700 text-white font-semibold text-sm shadow-lg shadow-honey-600/25 transition-all">
@@ -149,7 +153,7 @@
                 <div class="lg:col-span-5">
                     <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-honey-100 to-honey-200 p-6 sm:p-8 border border-honey-300/60 shadow-xl">
                         <div class="aspect-[4/5] rounded-2xl overflow-hidden relative bg-honey-900">
-                            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="Madu Murni Nektara" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
+                            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="Madu Murni Alam Lebah" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
                             <div class="absolute inset-0 bg-gradient-to-t from-honey-950/90 via-honey-950/20 to-transparent"></div>
                             <div class="absolute bottom-6 left-6 right-6 text-cream">
                                 <span class="px-3 py-1 rounded-full bg-honey-500/90 text-honey-950 text-xs font-bold uppercase tracking-wider">Panen Musim Ini</span>
@@ -193,7 +197,7 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-widest text-honey-600">Literasi & Riset</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-honey-950 mt-1">Jurnal Nektara</h2>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-honey-950 mt-1">Jurnal Alam Lebah</h2>
                     <p class="text-sm text-honey-900/75 mt-2 max-w-xl">Wawasan seputar keaslian madu, manfaat kesehatan berbasis sains, dan kisah pelestarian lebah nusantara.</p>
                 </div>
                 <button onclick="openArticleEditor()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold bg-honey-600 text-white hover:bg-honey-700 shadow-md shadow-honey-600/20 transition-all self-start md:self-auto">
@@ -244,10 +248,10 @@
     <footer class="bg-honey-950 border-t border-honey-900 text-honey-200/70 py-10 text-xs">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-2">
-                <span class="font-serif text-lg font-bold text-cream">Nektara</span>
+                <span class="font-serif text-lg font-bold text-cream">Alam Lebah</span>
                 <span>• Madu Murni Nusantara & Jurnal Lebah</span>
             </div>
-            <p>&copy; 2026 Nektara Honey & Journal. Seluruh hak cipta dilindungi.</p>
+            <p>&copy; 2026 Alam Lebah Honey & Journal. Seluruh hak cipta dilindungi.</p>
         </div>
     </footer>
 
@@ -342,7 +346,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-honey-950 mb-1">Nama Penulis</label>
-                        <input type="text" id="art-author" required placeholder="Nama Anda / Tim Nektara" class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
+                        <input type="text" id="art-author" required placeholder="Nama Anda / Tim Alam Lebah" class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
                     </div>
                 </div>
                 <div>
@@ -398,6 +402,28 @@
                     Lanjut ke Pengiriman
                 </button>
             </div>
+        </div>
+    </div>
+
+        <!-- Floating Font Style Switcher -->
+    <div id="font-switcher" class="fixed bottom-5 left-5 z-40 bg-white/95 backdrop-blur-md border border-honey-200 rounded-2xl shadow-lg p-3 max-w-xs text-xs">
+        <div class="flex items-center justify-between gap-4 mb-2">
+            <span class="font-bold text-honey-950 uppercase tracking-wider text-[10px]">Gaya Tipografi Brand</span>
+            <button onclick="document.getElementById('font-switcher-body').classList.toggle('hidden')" class="text-honey-700 hover:text-honey-950 font-semibold text-[11px]">Ubah</button>
+        </div>
+        <div id="font-switcher-body" class="space-y-1.5">
+            <button onclick="setFontPair('Fraunces', 'Plus Jakarta Sans', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-950 text-cream transition-all">
+                <span class="font-semibold block">Fraunces + Plus Jakarta Sans</span>
+                <span class="text-[10px] opacity-80 block">Hangat, craft, berkelas (Raw honey)</span>
+            </button>
+            <button onclick="setFontPair('Cormorant Garamond', 'Plus Jakarta Sans', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all">
+                <span class="font-semibold block">Cormorant Garamond + Plus Jakarta Sans</span>
+                <span class="text-[10px] opacity-75 block">Halus, label butik/apotek Eropa</span>
+            </button>
+            <button onclick="setFontPair('Playfair Display', 'Inter', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all">
+                <span class="font-semibold block">Playfair Display + Inter</span>
+                <span class="text-[10px] opacity-75 block">Tegas, modern, fokus konversi</span>
+            </button>
         </div>
     </div>
 
@@ -502,7 +528,7 @@ Karena bersentuhan langsung dengan propolis resin tumbuhan, madu Trigona menyera
                 id: 103,
                 title: "Waktu Terbaik Mengonsumsi Madu Mentah untuk Penyerapan Nutrisi Maksimal",
                 category: "Kesehatan",
-                author: "Tim Nutrisi Nektara",
+                author: "Tim Nutrisi Alam Lebah",
                 date: "20 Juni 2026",
                 image: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=800&q=80",
                 content: "Mengonsumsi satu sendok makan madu murni di pagi hari saat perut kosong dengan air hangat suam-suam kuku (bukan air mendidih) membantu menyiapkan sistem pencernaan dan memberikan energi cepat tanpa lonjakan gula darah ekstrem.
@@ -516,8 +542,8 @@ Hindari mencampur madu mentah ke dalam air bersuhu di atas 45°C karena panas be
         let currentArticleFilter = 'Semua';
         let selectedProduct = null;
         let selectedWeightIdx = 0;
-        let cart = JSON.parse(localStorage.getItem('nektara_cart')) || [];
-        let articles = JSON.parse(localStorage.getItem('nektara_articles')) || defaultArticles;
+        let cart = JSON.parse(localStorage.getItem('alamlebah_cart')) || [];
+        let articles = JSON.parse(localStorage.getItem('alamlebah_articles')) || defaultArticles;
 
         // ================= FORMATTER =================
         const formatIDR = (num) => {
@@ -647,7 +673,7 @@ Hindari mencampur madu mentah ke dalam air bersuhu di atas 45°C karena panas be
 
         // ================= KERANJANG BELANJA =================
         function saveCart() {
-            localStorage.setItem('nektara_cart', JSON.stringify(cart));
+            localStorage.setItem('alamlebah_cart', JSON.stringify(cart));
             updateCartUI();
         }
 
@@ -829,15 +855,28 @@ Hindari mencampur madu mentah ke dalam air bersuhu di atas 45°C karena panas be
             };
 
             articles.unshift(newArticle);
-            localStorage.setItem('nektara_articles', JSON.stringify(articles));
+            localStorage.setItem('alamlebah_articles', JSON.stringify(articles));
 
             e.target.reset();
             closeArticleEditor();
             filterArticles('Semua');
-            showToast('Artikel berhasil dipublikasikan ke Jurnal Nektara!');
+            showToast('Artikel berhasil dipublikasikan ke Jurnal Alam Lebah!');
         }
 
-        // ================= INIT =================
+                // ================= FONT PAIR SWITCHER =================
+        function setFontPair(heading, body, btnEl) {
+            document.documentElement.style.setProperty('--font-heading', `'${heading}'`);
+            document.documentElement.style.setProperty('--font-body', `'${body}'`);
+            document.querySelectorAll('.font-pair-btn').forEach(b => {
+                b.className = "font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all";
+            });
+            if (btnEl) {
+                btnEl.className = "font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-950 text-cream transition-all";
+            }
+            showToast(`Font diubah: ${heading} & ${body}`);
+        }
+
+        // ================= INIT ==================
         renderProducts();
         renderArticles();
         updateCartUI();
