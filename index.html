@@ -3,162 +3,353 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alam Lebah — Madu Murni Nusantara & Jurnal Lebah</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Alam Lebah — Madu Hutan Asli Bima-Sumbawa</title>
+    <!-- Google Fonts: Fraunces (Judul Besar) & Plus Jakarta Sans (Sub-tema & UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- QRCode.js untuk generate QR Barcode asli -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        honey: {
-                            50: '#FFFBEB',
-                            100: '#FEF3C7',
-                            200: '#FDE68A',
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                            700: '#B45309',
-                            800: '#92400E',
-                            900: '#78350F',
-                            950: '#451A03',
-                        },
-                        cream: '#FDFBF7',
-                    },
                     fontFamily: {
-                        serif: ['var(--font-heading)', 'serif'],
-                        sans: ['var(--font-body)', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FFFDF7',
+                            100: '#F9F4E8',
+                            200: '#F2E9D5',
+                            300: '#E5D6B8',
+                        },
+                        nectar: {
+                            400: '#F59E0B',
+                            500: '#D98218',
+                            600: '#B45309',
+                            700: '#92400E',
+                            900: '#291D12',
+                        },
+                        forest: {
+                            50: '#F1F7F4',
+                            100: '#E4EFEA',
+                            200: '#C3DACE',
+                            600: '#2D6A4F',
+                            700: '#245840',
+                            800: '#1B4332',
+                            900: '#122E22',
+                        }
+                    },
+                    boxShadow: {
+                        'honey': '0 20px 40px -15px rgba(217, 130, 24, 0.22)',
+                        'forest': '0 20px 40px -15px rgba(27, 67, 50, 0.25)',
                     }
                 }
             }
         }
     </script>
     <style>
-        :root {
-            --font-heading: 'Fraunces';
-            --font-body: 'Plus Jakarta Sans';
+        /* Konsistensi mutlak: seluruh judul besar menggunakan satu jenis font Fraunces */
+        h1, h2, h3, .font-fraunces-only {
+            font-family: 'Fraunces', serif !important;
         }
-        body {
-            background-color: #FDFBF7;
-            color: #451A03;
-            font-family: var(--font-body), sans-serif;
-        }
-        .honeycomb-bg {
-            background-image: radial-gradient(#D97706 1px, transparent 1px);
-            background-size: 24px 24px;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FDFBF7;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #FDE68A;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #D97706;
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableLabelArea, #printableLabelArea * {
+                visibility: visible;
+            }
+            #printableLabelArea {
+                position: fixed;
+                left: 50%;
+                top: 30%;
+                transform: translate(-50%, -50%);
+                border: 2px solid #1E5631;
+                padding: 24px;
+                border-radius: 16px;
+                background: #FDFBF7;
+            }
         }
     </style>
+    <script>
+        // Helper untuk memastikan logo bulat resmi selalu tampil tajam meskipun gambar lokal tidak terbaca di iframe preview
+        function handleRoundLogoError(imgEl) {
+            if (imgEl.dataset.fallbackStep !== '1' && !imgEl.src.includes('Gemini_Generated_Image_cggc6fcggc6fcggc.jpeg')) {
+                imgEl.dataset.fallbackStep = '1';
+                imgEl.src = 'Gemini_Generated_Image_cggc6fcggc6fcggc.jpeg';
+                return;
+            }
+            const wrapper = imgEl.parentElement;
+            if (!wrapper) return;
+            imgEl.style.display = 'none';
+            if (!wrapper.querySelector('.svg-round-logo')) {
+                const uid = Math.random().toString(36).slice(2, 7);
+                wrapper.insertAdjacentHTML('beforeend', `
+                    <svg class="svg-round-logo w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Bulat Resmi Alam Lebah">
+                        <defs>
+                            <path id="topArc-${uid}" d="M 32,102 A 68,68 0 1,1 168,102" />
+                            <path id="botArc-${uid}" d="M 28,104 A 72,72 0 0,0 172,104" />
+                        </defs>
+                        <circle cx="100" cy="100" r="98" fill="#FAF6EE" />
+                        <circle cx="100" cy="100" r="92" fill="none" stroke="#D98218" stroke-width="6" />
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="#D98218" stroke-width="1.5" />
+                        <circle cx="100" cy="100" r="56" fill="#FBE8BE" stroke="#D98218" stroke-width="2" />
+                        <!-- Teks Melengkung Atas & Bawah -->
+                        <text fill="#2B180C" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="14" letter-spacing="1.8">
+                            <textPath href="#topArc-${uid}" startOffset="50%" text-anchor="middle">MADU HUTAN ASLI</textPath>
+                        </text>
+                        <text fill="#2B180C" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13.5" letter-spacing="1.6">
+                            <textPath href="#botArc-${uid}" startOffset="50%" text-anchor="middle">BIMA-SUMBAWA</textPath>
+                        </text>
+                        <!-- Daun Kiri & Kanan -->
+                        <path d="M24 108 C20 95, 24 83, 30 74 C29 87, 27 97, 24 108 Z" fill="#2B180C"/>
+                        <path d="M176 108 C180 95, 176 83, 170 74 C171 87, 173 97, 176 108 Z" fill="#2B180C"/>
+                        <!-- Bunga & Lebah Tengah -->
+                        <circle cx="90" cy="96" r="20" fill="#F8C644" stroke="#D98218" stroke-width="1.5"/>
+                        <circle cx="90" cy="96" r="8" fill="#FDE68A" stroke="#D98218" stroke-width="1.5"/>
+                        <ellipse cx="108" cy="104" rx="11" ry="15" transform="rotate(-25 108 104)" fill="#4A2511"/>
+                        <path d="M99 102 Q108 98 117 104 M101 109 Q110 105 118 110" stroke="#F8C644" stroke-width="3" fill="none"/>
+                        <circle cx="98" cy="90" r="7" fill="#3B1D0E"/>
+                        <ellipse cx="115" cy="85" rx="12" ry="5.5" transform="rotate(-30 115 85)" fill="#FFFDF7" fill-opacity="0.85" stroke="#4A2511" stroke-width="1.2"/>
+                        <text x="100" y="138" fill="#2B180C" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="8.5" text-anchor="middle" letter-spacing="1">ALAM_LEBAH</text>
+                    </svg>
+                `);
+            }
+        }
+
+        // Helper untuk memastikan logo horizontal identitas produk selalu terbaca tajam
+        function handleWideLogoError(imgEl) {
+            const wrapper = imgEl.parentElement;
+            if (!wrapper) return;
+            imgEl.style.display = 'none';
+            if (!wrapper.querySelector('.svg-wide-logo')) {
+                wrapper.insertAdjacentHTML('beforeend', `
+                    <svg class="svg-wide-logo w-full h-auto max-h-28" viewBox="0 0 420 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Horizontal Alam Lebah">
+                        <rect width="420" height="175" rx="14" fill="#FFFFFF" />
+                        <!-- Lebah Emas di Tengah -->
+                        <ellipse cx="210" cy="30" rx="8" ry="7" fill="#D49B27" />
+                        <path d="M206 24 Q202 16 198 16 M214 24 Q218 16 222 16" stroke="#D49B27" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <path d="M202 34 C180 22, 170 36, 198 44" fill="none" stroke="#D49B27" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M218 34 C240 22, 250 36, 222 44" fill="none" stroke="#D49B27" stroke-width="3.2" stroke-linecap="round"/>
+                        <path d="M201 41 Q210 38 219 41 L217 48 Q210 46 203 48 Z" fill="#D49B27"/>
+                        <path d="M202 52 Q210 50 218 52 L215 59 Q210 58 205 59 Z" fill="#D49B27"/>
+                        <path d="M205 63 Q210 62 215 63 L210 70 Z" fill="#D49B27"/>
+                        <path d="M210 73 C215 80, 217 85, 210 89 C203 85, 205 80, 210 73 Z" fill="#D49B27"/>
+                        <!-- Teks alam lebah -->
+                        <text x="184" y="76" fill="#3B2010" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="38" text-anchor="end" letter-spacing="-0.5">alam</text>
+                        <text x="236" y="76" fill="#3B2010" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="38" text-anchor="start" letter-spacing="-0.5">lebah</text>
+                        <!-- Garis & Subjudul -->
+                        <line x1="65" y1="104" x2="122" y2="104" stroke="#D49B27" stroke-width="1.8"/>
+                        <text x="210" y="109" fill="#3B2010" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="13.5" text-anchor="middle" letter-spacing="3.5">MADU HUTAN ASLI</text>
+                        <line x1="298" y1="104" x2="355" y2="104" stroke="#D49B27" stroke-width="1.8"/>
+                        <text x="210" y="126" fill="#D49B27" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="10.5" text-anchor="middle" letter-spacing="4.2">BIMA SUMBAWA</text>
+                        <!-- Siluet Pegunungan -->
+                        <path d="M135 156 L176 138 L195 147 L218 134 L245 149 L262 141 L288 156" fill="none" stroke="#3B2010" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M148 154 Q210 142 276 155" fill="none" stroke="#3B2010" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                `);
+            }
+        }
+    </script>
 </head>
-<body class="antialiased selection:bg-honey-200 selection:text-honey-950">
+<body class="bg-cream-100 text-nectar-900 font-sans antialiased selection:bg-nectar-400/30 selection:text-nectar-900">
 
-    <!-- Navbar -->
-    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-honey-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Brand -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-honey-400 to-honey-700 flex items-center justify-center text-white shadow-md shadow-honey-600/20 group-hover:scale-105 transition-transform">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 7v10l8 5 8-5V7l-8-5z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 22V12M20 7l-8 5-8-5" />
-                    </svg>
+    <!-- Navbar dengan Logo Bulat Resmi (Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg) -->
+    <header class="sticky top-0 z-50 bg-cream-50/95 backdrop-blur-md border-b border-cream-300/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo Bulat Resmi -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="h-14 w-14 rounded-full bg-cream-50 border-2 border-nectar-500/80 overflow-hidden flex items-center justify-center shadow-sm group-hover:scale-105 group-hover:border-nectar-600 transition-all shrink-0">
+                        <img 
+                            src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                            alt="Logo Bulat Resmi Alam Lebah Bima-Sumbawa" 
+                            onerror="handleRoundLogoError(this)"
+                            class="w-full h-full object-cover rounded-full"
+                        >
+                    </div>
+                    <div>
+                        <span class="font-fraunces-only text-xl sm:text-2xl font-bold tracking-tight text-forest-800 block leading-none">Alam Lebah</span>
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-nectar-600 mt-1 block">Madu Hutan Asli Bima-Sumbawa</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-forest-800">
+                    <a href="#beranda" class="hover:text-nectar-500 transition-colors">Beranda</a>
+                    <a href="#identitas" class="hover:text-nectar-500 transition-colors">Identitas</a>
+                    <a href="#katalog" class="hover:text-nectar-500 transition-colors">Varian & Harga</a>
+                    <a href="#keaslian-qr" class="hover:text-nectar-500 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-forest-600"></span>
+                        <span>Cek Keaslian QR</span>
+                    </a>
+                    <a href="#galeri" class="hover:text-nectar-500 transition-colors">Galeri & Video</a>
+                    <a href="#kontak" class="hover:text-nectar-500 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Keranjang & Cek QR -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <a href="#keranjang" class="relative inline-flex items-center gap-2 bg-forest-100 hover:bg-forest-200 text-forest-800 text-sm font-bold px-4 py-2.5 rounded-full transition-all">
+                        <svg class="w-4 h-4 text-forest-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="navCartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-extrabold rounded-full bg-nectar-500 text-white">0</span>
+                    </a>
+                    <a href="#keaslian-qr" class="inline-flex items-center gap-1.5 bg-forest-800 hover:bg-forest-700 text-cream-50 text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2.5 rounded-full shadow-sm transition-all">
+                        <svg class="w-4 h-4 text-nectar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/>
+                        </svg>
+                        <span>Scan QR</span>
+                    </a>
                 </div>
-                <div>
-                    <span class="font-serif text-2xl font-bold tracking-tight text-honey-950 block leading-none">Alam Lebah</span>
-                    <span class="text-[11px] uppercase tracking-widest text-honey-700 font-semibold">Madu Murni Nusantara</span>
-                </div>
-            </a>
-
-            <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-honey-900">
-                <a href="#beranda" class="hover:text-honey-600 transition-colors">Beranda</a>
-                <a href="#katalog" class="hover:text-honey-600 transition-colors">Katalog Madu</a>
-                <a href="#jurnal" class="hover:text-honey-600 transition-colors">Jurnal & Artikel</a>
-                <a href="#tentang" class="hover:text-honey-600 transition-colors">Tentang Panen</a>
-            </nav>
-
-            <!-- Actions -->
-            <div class="flex items-center gap-3">
-                <button onclick="openArticleEditor()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-honey-100 text-honey-900 hover:bg-honey-200 transition-colors border border-honey-200">
-                    <svg class="w-4 h-4 text-honey-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                    Tulis Artikel
-                </button>
-                <button onclick="toggleCart()" class="relative p-2.5 rounded-full bg-honey-950 text-cream hover:bg-honey-800 transition-colors shadow-sm" aria-label="Keranjang Belanja">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                    </svg>
-                    <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-honey-500 text-honey-950 text-xs font-bold flex items-center justify-center shadow">0</span>
-                </button>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section id="beranda" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
-        <div class="absolute inset-0 honeycomb-bg opacity-[0.06] pointer-events-none"></div>
+    <!-- HERO SECTION: Langsung Menampilkan Produk Madu Unggulan Sejak Halaman Awal -->
+    <section id="beranda" class="relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 bg-gradient-to-b from-cream-50 via-cream-100 to-cream-100">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-nectar-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-forest-200/50 rounded-full blur-3xl pointer-events-none"></div>
+
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="grid lg:grid-cols-12 gap-12 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-honey-100/80 border border-honey-200 text-honey-800 text-xs font-semibold">
-                        <span class="w-2 h-2 rounded-full bg-honey-600 animate-pulse"></span>
-                        100% Raw Honey • Tanpa Pemanasan & Campuran
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Kolom Kiri: Copywriting & Sorotan Produk Cepat -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-forest-100 border border-forest-200 text-forest-800 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-nectar-500 animate-pulse"></span>
+                        <span>100% Madu Hutan Mentah • Bima-Sumbawa</span>
                     </div>
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-honey-950 leading-[1.15]">
-                        Kemurnian Nektar Hutan Tropis <span class="text-honey-600 italic">Langsung ke Meja Anda.</span>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold text-forest-900 leading-[1.15] tracking-tight">
+                        Madu Hutan Asli Bima-Sumbawa, <span class="text-nectar-500">Dipanen Langsung</span> dari Alam.
                     </h1>
-                    <p class="text-base sm:text-lg text-honey-900/80 max-w-2xl leading-relaxed">
-                        Dipanen secara etis dari pedalaman Sumbawa, hutan Akasia Riau, hingga lebah liar tanpa sengat. Temukan khasiat alami madu murni sekaligus pelajari literasi perlebahan di Jurnal Alam Lebah.
+
+                    <p class="text-base sm:text-lg text-nectar-900/85 leading-relaxed">
+                        Setiap tetes Alam Lebah dipanen langsung oleh pemburu madu hutan tradisional di Bima-Sumbawa—murni tanpa campuran, siap menemani rutinitas sehat Anda setiap hari.
                     </p>
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#katalog" class="px-7 py-3.5 rounded-full bg-honey-600 hover:bg-honey-700 text-white font-semibold text-sm shadow-lg shadow-honey-600/25 transition-all">
-                            Jelajahi Produk Madu
+
+                    <div class="flex flex-wrap items-center gap-3.5 pt-1">
+                        <a href="#katalog" class="inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-nectar-600 to-nectar-500 hover:from-nectar-700 hover:to-nectar-600 text-white font-semibold px-7 py-4 rounded-2xl shadow-honey transition-all">
+                            <span>Pilih Kemasan Madu</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
                         </a>
-                        <a href="#jurnal" class="px-7 py-3.5 rounded-full bg-white hover:bg-honey-50 text-honey-950 border border-honey-200 font-semibold text-sm transition-all">
-                            Baca Jurnal Edukasi
+                        <a href="#keaslian-qr" class="inline-flex items-center justify-center gap-2 bg-cream-50 hover:bg-forest-100 text-forest-800 border border-forest-200 font-semibold px-6 py-4 rounded-2xl transition-all">
+                            <svg class="w-5 h-5 text-forest-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Cek Keaslian Botol</span>
                         </a>
                     </div>
-                    <!-- Trust Metrics -->
-                    <div class="grid grid-cols-3 gap-6 pt-8 border-t border-honey-200/70 max-w-lg">
-                        <div>
-                            <p class="font-serif text-2xl font-bold text-honey-950">100%</p>
-                            <p class="text-xs text-honey-800/80">Uji Lab SNI</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl font-bold text-honey-950">45+</p>
-                            <p class="text-xs text-honey-800/80">Mitra Petani Hutan</p>
-                        </div>
-                        <div>
-                            <p class="font-serif text-2xl font-bold text-honey-950">Raw</p>
-                            <p class="text-xs text-honey-800/80">Enzim Alami Utuh</p>
-                        </div>
+
+                    <!-- Mini Preview Produk Langsung di Halaman Awal -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-4 border-t border-cream-300">
+                        <a href="#katalog" class="group flex items-center gap-3 bg-cream-50 hover:bg-white p-3.5 rounded-2xl border border-cream-300 shadow-xs transition-all">
+                            <img 
+                                src="madu Bima (3)_3.jpeg" 
+                                alt="Madu Botol Peras Murni"
+                                onerror="this.onerror=null;this.src='https://placehold.co/120x120/FCF9F2/23170D?text=Botol';"
+                                class="w-14 h-14 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
+                            >
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase text-nectar-600 truncate">Madu Botol Peras</p>
+                                <p class="text-sm font-bold text-forest-900">Mulai Rp 130rb</p>
+                                <p class="text-[11px] text-nectar-800">300g • 700g • 1kg</p>
+                            </div>
+                        </a>
+
+                        <a href="#katalog-sarang" class="group flex items-center gap-3 bg-cream-50 hover:bg-white p-3.5 rounded-2xl border border-cream-300 shadow-xs transition-all">
+                            <img 
+                                src="madu Bima (6)_2.jpeg" 
+                                alt="Madu Sarang Toples Kaca"
+                                onerror="this.onerror=null;this.src='https://placehold.co/120x120/FCF9F2/23170D?text=Sarang';"
+                                class="w-14 h-14 rounded-xl object-cover shrink-0 group-hover:scale-105 transition-transform"
+                            >
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase text-forest-600 truncate">Madu Sarang Kaca</p>
+                                <p class="text-sm font-bold text-forest-900">Mulai Rp 250rb</p>
+                                <p class="text-[11px] text-nectar-800">700g • 1kg</p>
+                            </div>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Visual Card -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-honey-100 to-honey-200 p-6 sm:p-8 border border-honey-300/60 shadow-xl">
-                        <div class="aspect-[4/5] rounded-2xl overflow-hidden relative bg-honey-900">
-                            <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80" alt="Madu Murni Alam Lebah" class="w-full h-full object-cover opacity-90 hover:scale-105 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-honey-950/90 via-honey-950/20 to-transparent"></div>
-                            <div class="absolute bottom-6 left-6 right-6 text-cream">
-                                <span class="px-3 py-1 rounded-full bg-honey-500/90 text-honey-950 text-xs font-bold uppercase tracking-wider">Panen Musim Ini</span>
-                                <h3 class="font-serif text-2xl font-bold mt-2">Madu Hutan Sumbawa</h3>
-                                <p class="text-xs text-honey-100/90 mt-1">Kaya antioksidan alami & enzim diastase tinggi dari nektar multiflora liar.</p>
+                <!-- Kolom Kanan: Etalase Visual Produk Madu Sejak Awal -->
+                <div class="lg:col-span-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch">
+                        <!-- Foto Utama: Madu Berkilau di Bawah Sinar Matahari -->
+                        <div class="sm:col-span-7 bg-gradient-to-br from-forest-800 to-forest-900 p-2.5 rounded-3xl shadow-forest">
+                            <div class="relative rounded-2xl overflow-hidden bg-cream-50 h-full min-h-[340px] sm:min-h-[430px]">
+                                <img 
+                                    src="madu Bima (3)_3.jpeg" 
+                                    alt="Madu Hutan Asli Alam Lebah Bima-Sumbawa Berkilau Alami" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x800/FCF9F2/23170D?text=Madu+Hutan+Asli';"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-forest-900/90 via-forest-900/15 to-transparent"></div>
+                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                    <span class="inline-block px-3 py-1 rounded-full bg-nectar-400 text-nectar-900 text-[11px] font-extrabold uppercase tracking-wider shadow">
+                                        Madu Hutan Mentah (Raw)
+                                    </span>
+                                    <div class="w-11 h-11 rounded-full border-2 border-white bg-cream-50 overflow-hidden shadow-md shrink-0">
+                                        <img 
+                                            src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                            alt="Emblem Bulat Alam Lebah" 
+                                            onerror="handleRoundLogoError(this)"
+                                            class="w-full h-full object-cover rounded-full"
+                                        >
+                                    </div>
+                                </div>
+                                <div class="absolute bottom-4 left-4 right-4 text-white">
+                                    <h3 class="text-lg sm:text-xl font-bold leading-snug text-white">
+                                        Manis Alami Nektar Hutan
+                                    </h3>
+                                    <p class="text-xs text-cream-100/90 mt-1">
+                                        Buih gas tipis dan aroma bunga liar alami menjadi ciri khas madu hutan murni yang belum melalui proses pemanasan.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kolom Samping: Toples Madu Sarang & Kolase Kemasan -->
+                        <div class="sm:col-span-5 grid grid-cols-2 sm:grid-cols-1 gap-4">
+                            <!-- Card Atas: Madu Sarang Toples Kaca -->
+                            <div class="relative rounded-3xl overflow-hidden border-2 border-nectar-500/40 bg-cream-50 shadow-honey min-h-[190px] sm:min-h-[205px]">
+                                <img 
+                                    src="madu Bima (6)_2.jpeg" 
+                                    alt="Madu dengan Sarangnya dalam Toples Kaca" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x400/FCF9F2/23170D?text=Madu+Sarang';"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-3.5">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-nectar-400 block">Toples Kaca</span>
+                                        <p class="text-xs sm:text-sm font-bold text-white leading-tight">Madu + Sarang Utuh</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card Bawah: Kolase Detail Kemasan Botol -->
+                            <div class="relative rounded-3xl overflow-hidden border-2 border-forest-600/30 bg-cream-50 shadow-sm min-h-[190px] sm:min-h-[205px]">
+                                <img 
+                                    src="madu Bima (2)_3.jpeg" 
+                                    alt="Kolase Kemasan Madu Hutan Bima-Sumbawa" 
+                                    onerror="this.onerror=null;this.src='https://placehold.co/400x400/FCF9F2/23170D?text=Kemasan+Bersegel';"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent flex items-end p-3.5">
+                                    <div>
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-nectar-400 block">Segel Rapat</span>
+                                        <p class="text-xs sm:text-sm font-bold text-white leading-tight">Botol Swing-Top Higienis</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -167,719 +358,1258 @@
         </div>
     </section>
 
-    <!-- Katalog Produk Section -->
-    <section id="katalog" class="py-20 bg-white border-y border-honey-200/60">
+    <!-- BANNER IDENTITAS PRODUK & BRAND RESMI -->
+    <section id="identitas" class="py-12 sm:py-16 bg-cream-50 border-t border-cream-300/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-honey-600">Koleksi Pilihan</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-honey-950 mt-1">Katalog Madu Murni</h2>
-                </div>
-                <!-- Category Filters -->
-                <div id="product-filters" class="flex flex-wrap gap-2">
-                    <button onclick="filterProducts('Semua')" class="prod-filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-honey-950 text-cream transition-all" data-cat="Semua">Semua</button>
-                    <button onclick="filterProducts('Madu Hutan')" class="prod-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-honey-50 text-honey-900 hover:bg-honey-100 border border-honey-200 transition-all" data-cat="Madu Hutan">Madu Hutan</button>
-                    <button onclick="filterProducts('Madu Ternak')" class="prod-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-honey-50 text-honey-900 hover:bg-honey-100 border border-honey-200 transition-all" data-cat="Madu Ternak">Madu Ternak</button>
-                    <button onclick="filterProducts('Trigona & Herbal')" class="prod-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-honey-50 text-honey-900 hover:bg-honey-100 border border-honey-200 transition-all" data-cat="Trigona & Herbal">Trigona & Herbal</button>
-                </div>
-            </div>
+            <div class="bg-white rounded-3xl border border-cream-300 p-6 sm:p-10 shadow-sm">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Kolom Kiri: Dua Identitas Visual Resmi (Stempel Bulat & Logo Utama Horizontal) -->
+                    <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+                        <!-- Identitas Utama Horizontal (madu Bima (1)_5.jpeg) -->
+                        <div class="flex flex-col items-center justify-center bg-white rounded-2xl p-5 border border-cream-300 shadow-xs">
+                            <img 
+                                src="madu Bima (1)_5.jpeg" 
+                                alt="Identitas Brand Alam Lebah Madu Hutan Asli Bima Sumbawa" 
+                                onerror="handleWideLogoError(this)"
+                                class="w-full max-w-[270px] h-auto object-contain"
+                            >
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-nectar-700 mt-2 text-center">
+                                Identitas Brand Alam Lebah
+                            </span>
+                        </div>
 
-            <!-- Product Grid -->
-            <div id="product-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Rendered via JS -->
-            </div>
-        </div>
-    </section>
+                        <!-- Stempel Bulat Kemasan (Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg) -->
+                        <div class="flex items-center gap-4 bg-cream-50 rounded-2xl p-4 border border-cream-200">
+                            <div class="w-20 h-20 rounded-full border-2 border-nectar-500/80 overflow-hidden bg-cream-50 shadow-sm shrink-0 flex items-center justify-center">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Stempel Bulat Resmi Alam Lebah Bima-Sumbawa" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
+                            <div>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-nectar-600 block">Stempel Resmi Kemasan</span>
+                                <p class="text-sm font-bold text-forest-900 mt-0.5">Segel Bulat Bima-Sumbawa</p>
+                                <p class="text-xs text-nectar-800/80 mt-0.5 leading-snug">
+                                    Terpasang pada setiap botol kaca dan toples madu sarang.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
 
-    <!-- Jurnal & Publikasi Artikel Section -->
-    <section id="jurnal" class="py-20 bg-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <span class="text-xs font-bold uppercase tracking-widest text-honey-600">Literasi & Riset</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-honey-950 mt-1">Jurnal Alam Lebah</h2>
-                    <p class="text-sm text-honey-900/75 mt-2 max-w-xl">Wawasan seputar keaslian madu, manfaat kesehatan berbasis sains, dan kisah pelestarian lebah nusantara.</p>
-                </div>
-                <button onclick="openArticleEditor()" class="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-bold bg-honey-600 text-white hover:bg-honey-700 shadow-md shadow-honey-600/20 transition-all self-start md:self-auto">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                    Publikasikan Artikel Baru
-                </button>
-            </div>
-
-            <!-- Article Filters -->
-            <div id="article-filters" class="flex flex-wrap gap-2 mb-8">
-                <button onclick="filterArticles('Semua')" class="art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-honey-950 text-cream transition-all" data-cat="Semua">Semua Topik</button>
-                <button onclick="filterArticles('Edukasi Madu')" class="art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-honey-900 border border-honey-200 hover:bg-honey-100 transition-all" data-cat="Edukasi Madu">Edukasi Madu</button>
-                <button onclick="filterArticles('Kesehatan')" class="art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-honey-900 border border-honey-200 hover:bg-honey-100 transition-all" data-cat="Kesehatan">Kesehatan</button>
-                <button onclick="filterArticles('Konservasi')" class="art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-honey-900 border border-honey-200 hover:bg-honey-100 transition-all" data-cat="Konservasi">Konservasi</button>
-            </div>
-
-            <!-- Article Grid -->
-            <div id="article-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Rendered via JS -->
-            </div>
-        </div>
-    </section>
-
-    <!-- Tentang Panen Section -->
-    <section id="tentang" class="py-16 bg-honey-950 text-cream">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid md:grid-cols-3 gap-10">
-                <div class="space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-honey-800/80 text-honey-400 flex items-center justify-center font-serif font-bold text-xl">01</div>
-                    <h3 class="font-serif text-xl font-semibold text-honey-200">Panen Lestari</h3>
-                    <p class="text-sm text-honey-100/75 leading-relaxed">Kami menerapkan sistem panen tiris tanpa merusak sarang anakan lebah, menjaga kelestarian koloni *Apis dorsata* di alam liar.</p>
-                </div>
-                <div class="space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-honey-800/80 text-honey-400 flex items-center justify-center font-serif font-bold text-xl">02</div>
-                    <h3 class="font-serif text-xl font-semibold text-honey-200">Tanpa Pasteurisasi</h3>
-                    <p class="text-sm text-honey-100/75 leading-relaxed">Madu tidak melalui proses pemanasan tinggi agar bee pollen, propolis alami, dan enzim diastase tetap aktif sepenuhnya.</p>
-                </div>
-                <div class="space-y-3">
-                    <div class="w-11 h-11 rounded-xl bg-honey-800/80 text-honey-400 flex items-center justify-center font-serif font-bold text-xl">03</div>
-                    <h3 class="font-serif text-xl font-semibold text-honey-200">Keterlacakan Sumber</h3>
-                    <p class="text-sm text-honey-100/75 leading-relaxed">Setiap botol mencantumkan wilayah panen, jenis nektar dominan, dan tanggal panen untuk menjamin transparansi kualitas.</p>
+                    <!-- Kolom Kanan: Penjelasan Identitas & Kemasan -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="inline-block text-xs font-bold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">
+                            Identitas Produk Resmi
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 leading-snug">
+                            Kenali Ciri Asli Kemasan Alam Lebah Bima-Sumbawa
+                        </h2>
+                        <p class="text-sm sm:text-base text-nectar-900/80 leading-relaxed">
+                            Setiap botol dan toples kaca <strong>Alam Lebah</strong> dilengkapi logo bulat resmi Bima-Sumbawa, segel plastik pelindung (*shrink-wrap*) yang rapat, serta kode QR nomor seri unik untuk memastikan madu yang Anda konsumsi 100% murni dari pemburu madu hutan tradisional.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                                <p class="text-xs font-bold text-forest-800">1. Segel Bersegel Rapat</p>
+                                <p class="text-xs text-nectar-800/80 mt-1">Tutup botol swing-top & toples kaca terlindungi segel utuh.</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                                <p class="text-xs font-bold text-forest-800">2. Label Bulat Resmi</p>
+                                <p class="text-xs text-nectar-800/80 mt-1">Tercetak logo lebah di atas bunga dengan asal panen Bima-Sumbawa.</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-cream-50 border border-cream-200">
+                                <p class="text-xs font-bold text-forest-800">3. Verifikasi QR Seri</p>
+                                <p class="text-xs text-nectar-800/80 mt-1">Terhubung langsung ke sistem pengecekan keaslian 1–2x scan.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-honey-950 border-t border-honey-900 text-honey-200/70 py-10 text-xs">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="font-serif text-lg font-bold text-cream">Alam Lebah</span>
-                <span>• Madu Murni Nusantara & Jurnal Lebah</span>
+    <!-- KATALOG PRODUK & HARGA LENGKAP -->
+    <section id="katalog" class="py-16 sm:py-24 bg-cream-100 border-t border-cream-300/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-xs font-bold uppercase tracking-widest text-nectar-600 bg-cream-50 px-3.5 py-1.5 rounded-full border border-cream-300">
+                    Pilihan Kemasan & Harga
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-4">
+                    Pilih Kemasan Madu Hutan Sesuai Kebutuhan Anda
+                </h2>
+                <p class="text-sm sm:text-base text-nectar-900/80 mt-3 leading-relaxed">
+                    Tersedia pilihan madu botol peras yang praktis untuk dikonsumsi setiap hari maupun madu lengkap dengan sarang lebah alaminya dalam toples kaca.
+                </p>
             </div>
-            <p>&copy; 2026 Alam Lebah Honey & Journal. Seluruh hak cipta dilindungi.</p>
-        </div>
-    </footer>
 
-    <!-- ================= MODALS & DRAWERS ================= -->
-
-    <!-- 1. Product Detail Modal -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-honey-950/60 backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-honey-200 animate-fade-in">
-            <div class="grid md:grid-cols-2">
-                <div class="h-64 md:h-auto bg-honey-100 relative">
-                    <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover">
-                    <span id="modal-prod-cat" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-honey-950/85 text-cream text-xs font-semibold"></span>
-                </div>
-                <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+            <!-- Kategori A: Madu Botol Murni (Sudah Diperas) -->
+            <div class="mb-16">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-cream-300">
                     <div>
-                        <div class="flex justify-between items-start gap-2">
-                            <h3 id="modal-prod-title" class="font-serif text-2xl font-bold text-honey-950"></h3>
-                            <button onclick="closeProductModal()" class="p-1.5 rounded-full hover:bg-honey-100 text-honey-900">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        <span class="text-xs font-bold uppercase tracking-wider text-forest-600">Madu Botol Kaca Bersegel</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+                            Madu Botol Murni (Sudah Diperas)
+                        </h3>
+                    </div>
+                    <p class="text-sm text-nectar-800 font-medium mt-2 sm:mt-0">
+                        Disaring bersih tanpa pemanasan, siap tuang kapan saja
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Botol 300 gram (Ambil gambar paling kecil sebelah kanan dari madu Bima (5)_3.jpeg) -->
+                    <div class="bg-cream-100/80 rounded-3xl border border-cream-300 overflow-hidden shadow-sm hover:shadow-honey transition-all flex flex-col">
+                        <div class="relative h-72 bg-cream-200 overflow-hidden shrink-0">
+                            <img 
+                                id="img-botol-300"
+                                src="madu Bima (5)_3.jpeg" 
+                                alt="Madu Botol Murni 300 gram (Kemasan Kecil Kanan)"
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x600/FCF9F2/23170D?text=Madu+Botol+300g';"
+                                class="w-full h-full object-cover object-right hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                Ukuran Ringkas • 300g
+                            </span>
+                            <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full border-2 border-white shadow-md overflow-hidden bg-cream-50">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Cap Resmi Alam Lebah" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-forest-900">Madu Botol 300 gram</h3>
+                                    <span class="text-lg font-extrabold text-nectar-600 shrink-0">Rp 130.000</span>
+                                </div>
+                                <p class="text-sm text-nectar-900/75 mt-2 leading-relaxed">
+                                    Ukuran praktis untuk dibawa bepergian, disimpan di meja kerja, atau pemula yang ingin mencoba kemurnian madu hutan Bima-Sumbawa.
+                                </p>
+                            </div>
+                            <button type="button" onclick="tambahKeKeranjang('botol-300', 'Madu Botol Murni (300 gram)', 130000)" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>+ Tambah ke Keranjang</span>
                             </button>
                         </div>
-                        <p id="modal-prod-origin" class="text-xs font-semibold text-honey-600 mt-1"></p>
-                        <p id="modal-prod-desc" class="text-sm text-honey-900/80 mt-3 leading-relaxed"></p>
+                    </div>
 
-                        <!-- Weight Selector -->
-                        <div class="mt-5">
-                            <label class="block text-xs font-bold uppercase tracking-wider text-honey-900 mb-2">Pilih Ukuran Kemasan</label>
-                            <div id="weight-options" class="grid grid-cols-3 gap-2">
-                                <!-- Rendered via JS -->
+                    <!-- Botol 700 gram (Ambil gambar ukuran sedang di tengah dari madu Bima (5)_3.jpeg) -->
+                    <div class="bg-cream-50 rounded-3xl border-2 border-nectar-500 overflow-hidden shadow-honey transition-all flex flex-col relative">
+                        <div class="absolute top-4 right-4 z-10 bg-nectar-400 text-nectar-900 text-xs font-extrabold px-3 py-1 rounded-full shadow">
+                            Favorit Keluarga
+                        </div>
+                        <div class="relative h-72 bg-cream-200 overflow-hidden shrink-0">
+                            <img 
+                                id="img-botol-700"
+                                src="madu Bima (5)_3.jpeg" 
+                                alt="Madu Botol Murni 700 gram (Kemasan Tengah)"
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x600/FCF9F2/23170D?text=Madu+Botol+700g';"
+                                class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                Ukuran Sedang • 700g
+                            </span>
+                            <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full border-2 border-white shadow-md overflow-hidden bg-cream-50">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Cap Resmi Alam Lebah" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
                             </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-forest-900">Madu Botol 700 gram</h3>
+                                    <span class="text-lg font-extrabold text-nectar-600 shrink-0">Rp 230.000</span>
+                                </div>
+                                <p class="text-sm text-nectar-900/75 mt-2 leading-relaxed">
+                                    Pilihan paling pas untuk stok harian keluarga di rumah. Cukup untuk menemani seduhan madu hangat pagi dan malam selama berminggu-minggu.
+                                </p>
+                            </div>
+                            <button type="button" onclick="tambahKeKeranjang('botol-700', 'Madu Botol Murni (700 gram)', 230000)" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-nectar-600 to-nectar-500 hover:from-nectar-700 hover:to-nectar-600 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <span>+ Tambah ke Keranjang</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="pt-4 border-t border-honey-200 flex items-center justify-between">
-                        <div>
-                            <span class="text-xs text-honey-800 block">Harga</span>
-                            <span id="modal-prod-price" class="font-serif text-2xl font-bold text-honey-950"></span>
+                    <!-- Botol 1 kg (Ambil gambar paling besar sebelah kiri dari madu Bima (5)_3.jpeg) -->
+                    <div class="bg-cream-100/80 rounded-3xl border border-cream-300 overflow-hidden shadow-sm hover:shadow-honey transition-all flex flex-col">
+                        <div class="relative h-72 bg-cream-200 overflow-hidden shrink-0">
+                            <img 
+                                id="img-botol-1000"
+                                src="madu Bima (5)_3.jpeg" 
+                                alt="Madu Botol Murni 1 kg (Kemasan Besar Kiri)"
+                                onerror="this.onerror=null;this.src='https://placehold.co/500x600/FCF9F2/23170D?text=Madu+Botol+1+Kg';"
+                                class="w-full h-full object-cover object-left hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 bg-forest-800 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                Ukuran Besar • 1 Kg
+                            </span>
+                            <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full border-2 border-white shadow-md overflow-hidden bg-cream-50">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Cap Resmi Alam Lebah" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
                         </div>
-                        <button onclick="confirmAddToCart()" class="px-6 py-3 rounded-full bg-honey-600 hover:bg-honey-700 text-white text-sm font-semibold shadow-md transition-all">
-                            + Keranjang
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-forest-900">Madu Botol 1 kg</h3>
+                                    <span class="text-lg font-extrabold text-nectar-600 shrink-0">Rp 320.000</span>
+                                </div>
+                                <p class="text-sm text-nectar-900/75 mt-2 leading-relaxed">
+                                    Kemasan jumbo paling hemat untuk konsumsi rutin seluruh anggota keluarga maupun hadiah sehat bagi orang tua dan kerabat.
+                                </p>
+                            </div>
+                            <button type="button" onclick="tambahKeKeranjang('botol-1000', 'Madu Botol Murni (1 kg)', 320000)" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>+ Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategori B: Madu dengan Sarangnya (Menggunakan Foto Toples Kaca yang Sama untuk Kedua Varian) -->
+            <div id="katalog-sarang">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 pb-4 border-b border-cream-300">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-nectar-600">Kemasan Toples Kaca</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+                            Madu dengan Sarangnya
+                        </h3>
+                    </div>
+                    <p class="text-sm text-forest-800 font-medium mt-2 sm:mt-0">
+                        Sensasi madu segar langsung dari sarang lebah hutan beserta propolis alaminya
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+                    <!-- Madu Sarang 700 gram (Toples Kaca madu Bima (6)_2.jpeg) -->
+                    <div class="bg-cream-100/80 rounded-3xl border border-cream-300 overflow-hidden shadow-sm hover:shadow-honey transition-all flex flex-col">
+                        <div class="relative h-72 bg-cream-200 overflow-hidden shrink-0">
+                            <img 
+                                src="madu Bima (6)_2.jpeg" 
+                                alt="Madu dengan Sarangnya 700 gram dalam Toples Kaca"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/FCF9F2/23170D?text=Madu+Sarang+Toples+700g';"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 bg-nectar-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                Toples Kaca • 700 gram
+                            </span>
+                            <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full border-2 border-white shadow-md overflow-hidden bg-cream-50">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Cap Resmi Alam Lebah" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-forest-900">Madu Sarang 700 gram</h3>
+                                    <span class="text-lg font-extrabold text-nectar-600 shrink-0">Rp 250.000</span>
+                                </div>
+                                <p class="text-sm text-nectar-900/75 mt-2 leading-relaxed">
+                                    Potongan sarang lebah hutan penuh madu dalam toples kaca kedap udara. Nikmati sensasi mengunyah sarang madu lembut kaya propolis dan bee pollen.
+                                </p>
+                            </div>
+                            <button type="button" onclick="tambahKeKeranjang('sarang-700', 'Madu dengan Sarangnya (700 gram)', 250000)" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                                <span>+ Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Madu Sarang 1 kg (Toples Kaca madu Bima (6)_2.jpeg yang Sama untuk Varian Berbeda) -->
+                    <div class="bg-cream-50 rounded-3xl border-2 border-forest-600 overflow-hidden shadow-forest transition-all flex flex-col relative">
+                        <div class="absolute top-4 right-4 z-10 bg-forest-800 text-cream-100 text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Porsi Lebih Puas
+                        </div>
+                        <div class="relative h-72 bg-cream-200 overflow-hidden shrink-0">
+                            <img 
+                                src="madu Bima (6)_2.jpeg" 
+                                alt="Madu dengan Sarangnya 1 kg dalam Toples Kaca"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/FCF9F2/23170D?text=Madu+Sarang+Toples+1+Kg';"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                            >
+                            <span class="absolute top-4 left-4 bg-nectar-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                                Toples Kaca • 1 Kg
+                            </span>
+                            <div class="absolute bottom-3 right-3 w-11 h-11 rounded-full border-2 border-white shadow-md overflow-hidden bg-cream-50">
+                                <img 
+                                    src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                    alt="Cap Resmi Alam Lebah" 
+                                    onerror="handleRoundLogoError(this)"
+                                    class="w-full h-full object-cover rounded-full"
+                                >
+                            </div>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-forest-900">Madu Sarang 1 kg</h3>
+                                    <span class="text-lg font-extrabold text-nectar-600 shrink-0">Rp 350.000</span>
+                                </div>
+                                <p class="text-sm text-nectar-900/75 mt-2 leading-relaxed">
+                                    Porsi penuh 1 kg madu beserta sarang lebah asli dalam toples kaca klip eksklusif. Ideal untuk penggemar madu sarang maupun bingkisan istimewa.
+                                </p>
+                            </div>
+                            <button type="button" onclick="tambahKeKeranjang('sarang-1000', 'Madu dengan Sarangnya (1 kg)', 350000)" class="mt-5 w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-forest-800 to-forest-600 hover:from-forest-900 hover:to-forest-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <span>+ Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SISTEM KONFIRMASI KEASLIAN PRODUK (BARCODE / QR CODE & NOMOR SERI UNIK) -->
+    <section id="keaslian-qr" class="py-16 sm:py-24 bg-forest-100/80 border-y border-forest-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-forest-800 bg-cream-50 px-3.5 py-1.5 rounded-full border border-forest-200">
+                    Jaminan Keaslian Produk
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-4">
+                    Cek Keaslian Madu Lewat QR & Nomor Seri
+                </h2>
+                <p class="text-base text-forest-900/80 mt-3 leading-relaxed">
+                    Supaya Anda tenang saat mengonsumsi, setiap kemasan Alam Lebah dilengkapi <strong>QR Barcode Nomor Seri Unik</strong> yang terhubung ke halaman ini. Kemasan asli hanya dapat dipindai <strong>1–2 kali</strong>; jika lebih dari itu, sistem akan memberi tanda peringatan.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Kolom Kiri: Form Verifikasi Keaslian Nomor Seri -->
+                <div class="lg:col-span-7 bg-cream-50 rounded-3xl p-6 sm:p-8 border border-forest-200 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-forest-800 bg-forest-100 px-3 py-1 rounded-full">
+                            Pengecekan Nomor Seri Kemasan
+                        </span>
+                        <button type="button" onclick="resetDemoSerials()" class="text-xs font-semibold text-nectar-700 hover:text-nectar-900 underline">
+                            Reset Data Demo
+                        </button>
+                    </div>
+
+                    <h3 class="text-2xl font-bold text-forest-900">
+                        Masukkan Kode Seri atau Scan QR pada Kemasan
+                    </h3>
+                    <p class="text-sm text-nectar-900/80 mt-1.5 leading-relaxed">
+                        Saat Anda memindai QR Code pada kemasan dengan kamera ponsel, nomor seri akan otomatis terverifikasi di sini. Anda juga dapat mengetikkan kodenya secara manual di bawah ini.
+                    </p>
+
+                    <form onsubmit="prosesVerifikasiManual(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
+                        <input 
+                            type="text" 
+                            id="inputSerialCode" 
+                            placeholder="Contoh: AL-BMA-8801" 
+                            class="flex-1 px-4 py-3.5 rounded-xl border border-cream-300 bg-white font-mono text-sm font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-forest-600"
+                        >
+                        <button type="submit" class="px-6 py-3.5 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold text-sm transition-colors shrink-0">
+                            Cek Keaslian
+                        </button>
+                    </form>
+
+                    <!-- Tombol Uji Cepat Nomor Seri Contoh -->
+                    <div class="mt-4 pt-4 border-t border-cream-300">
+                        <p class="text-xs font-semibold text-nectar-800 mb-2">Uji cepat contoh nomor seri:</p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="verifikasiSerial('AL-BMA-8801')" class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-forest-100 hover:bg-forest-200 text-forest-900 border border-forest-200 transition-colors">
+                                AL-BMA-8801 (Baru / 0x scan)
+                            </button>
+                            <button type="button" onclick="verifikasiSerial('AL-BMA-8802')" class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-200 transition-colors">
+                                AL-BMA-8802 (1x scan)
+                            </button>
+                            <button type="button" onclick="verifikasiSerial('AL-BMA-9999')" class="text-xs font-mono font-bold px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-900 border border-red-200 transition-colors">
+                                AL-BMA-9999 (&gt;2x scan / Duplikat)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Hasil Verifikasi -->
+                    <div id="hasilVerifikasiCard" class="hidden mt-6"></div>
+                </div>
+
+                <!-- Kolom Kanan: Generator & Label Cetak QR Barcode -->
+                <div class="lg:col-span-5 bg-cream-50 rounded-3xl p-6 sm:p-8 border border-forest-200 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-wider text-nectar-700 bg-cream-200 px-3 py-1 rounded-full">
+                        Label Stiker QR Kemasan
+                    </span>
+                    <h3 class="text-xl font-bold text-forest-900 mt-3">
+                        Buat & Uji Label QR Barcode
+                    </h3>
+                    <p class="text-xs text-nectar-900/75 mt-1">
+                        Ketik nomor seri baru untuk membuat QR Barcode yang terhubung langsung ke halaman verifikasi ini.
+                    </p>
+
+                    <div class="mt-4 flex gap-2">
+                        <input 
+                            type="text" 
+                            id="adminSerialInput" 
+                            value="AL-BMA-2026-001"
+                            oninput="generateQRBaru()"
+                            placeholder="AL-BMA-2026-001" 
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-cream-300 bg-white font-mono text-xs font-bold uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-nectar-500"
+                        >
+                        <button type="button" onclick="generateQRBaru()" class="px-4 py-2.5 rounded-xl bg-nectar-500 hover:bg-nectar-600 text-white text-xs font-bold transition-colors">
+                            Buat QR
+                        </button>
+                    </div>
+
+                    <!-- Area Label Siap Cetak / Scan dengan Logo Bulat Resmi -->
+                    <div id="printableLabelArea" class="mt-5 bg-white border-2 border-dashed border-forest-600/50 rounded-2xl p-5 text-center">
+                        <div class="w-20 h-20 rounded-full mx-auto mb-3 border-2 border-nectar-500 overflow-hidden bg-cream-50 shadow-xs">
+                            <img 
+                                src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                alt="Logo Bulat Alam Lebah" 
+                                onerror="handleRoundLogoError(this)"
+                                class="w-full h-full object-cover rounded-full"
+                            >
+                        </div>
+                        <div class="inline-flex items-center justify-center p-3 bg-white rounded-xl border border-cream-300 shadow-xs">
+                            <div id="qrCodeContainer"></div>
+                        </div>
+
+                        <p class="text-[11px] text-forest-800 font-semibold mt-3">Scan QR untuk Konfirmasi Keaslian</p>
+                        <p id="labelSerialDisplay" class="font-mono text-sm font-extrabold text-forest-900 tracking-widest mt-0.5">AL-BMA-2026-001</p>
+                        <p class="text-[10px] text-nectar-700 mt-1">Batas Verifikasi Asli: Maksimal 1–2x Scan</p>
+                    </div>
+
+                    <div class="mt-4 grid grid-cols-2 gap-3">
+                        <button type="button" onclick="simulasiScanQRLabel()" class="py-2.5 px-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-nectar-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                            <span>Simulasi Scan QR Ini</span>
+                        </button>
+                        <button type="button" onclick="window.print()" class="py-2.5 px-3 rounded-xl bg-cream-200 hover:bg-cream-300 text-forest-900 text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>Cetak Label QR</span>
                         </button>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 2. Article Reader Modal -->
-    <div id="article-reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-honey-950/60 backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-honey-200">
-            <div class="px-6 py-4 bg-white border-b border-honey-200/70 flex items-center justify-between">
-                <span id="reader-cat" class="px-3 py-1 rounded-full bg-honey-100 text-honey-800 text-xs font-bold"></span>
-                <button onclick="closeArticleReader()" class="p-1.5 rounded-full hover:bg-honey-100 text-honey-900">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <div class="p-6 sm:p-10 overflow-y-auto space-y-6">
-                <h2 id="reader-title" class="font-serif text-2xl sm:text-4xl font-bold text-honey-950 leading-tight"></h2>
-                <div class="flex items-center gap-3 text-xs text-honey-800/80 pb-4 border-b border-honey-200">
-                    <span id="reader-author" class="font-semibold text-honey-950"></span>
-                    <span>•</span>
-                    <span id="reader-date"></span>
-                </div>
-                <img id="reader-img" src="" alt="" class="w-full h-64 sm:h-80 object-cover rounded-2xl">
-                <div id="reader-content" class="text-base text-honey-950/90 leading-relaxed space-y-4 whitespace-pre-line"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 3. Publish Article Editor Modal -->
-    <div id="article-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-honey-950/60 backdrop-blur-sm">
-        <div class="bg-cream rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-honey-200">
-            <div class="px-6 py-4 bg-white border-b border-honey-200/70 flex items-center justify-between">
-                <h3 class="font-serif text-xl font-bold text-honey-950">Publikasikan Artikel Baru</h3>
-                <button onclick="closeArticleEditor()" class="p-1.5 rounded-full hover:bg-honey-100 text-honey-900">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            <form onsubmit="publishArticle(event)" class="p-6 sm:p-8 overflow-y-auto space-y-4">
+    <!-- GALERI FOTO PILIHAN & VIDEO DOKUMENTASI -->
+    <section id="galeri" class="py-16 sm:py-24 bg-forest-900 text-cream-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <label class="block text-xs font-bold text-honey-950 mb-1">Judul Artikel</label>
-                    <input type="text" id="art-title" required placeholder="Contoh: Perbedaan Madu Hutan Liar dan Madu Ternak" class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
+                    <span class="text-xs font-bold uppercase tracking-widest text-nectar-400 bg-forest-800 px-3.5 py-1.5 rounded-full border border-forest-700">
+                        Dokumentasi Asli Alam Lebah
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-4">
+                        Galeri Produk Pilihan & Video Panen
+                    </h2>
                 </div>
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-honey-950 mb-1">Kategori</label>
-                        <select id="art-category" class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
-                            <option value="Edukasi Madu">Edukasi Madu</option>
-                            <option value="Kesehatan">Kesehatan</option>
-                            <option value="Konservasi">Konservasi</option>
-                        </select>
+                <p class="text-sm text-cream-200 max-w-md">
+                    Kemurnian madu hutan liar Bima-Sumbawa dalam kemasan botol swing-top bersegel, toples kaca madu sarang, serta pengemasan aman.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Video Showcase (Kiri) -->
+                <div class="lg:col-span-5 bg-forest-800 rounded-3xl overflow-hidden border border-forest-700 shadow-xl flex flex-col">
+                    <div class="relative aspect-[9/12] sm:aspect-[4/5] bg-black">
+                        <video 
+                            controls 
+                            playsinline 
+                            preload="metadata"
+                            poster="WhatsApp Image 2026-12-11 at 17.07.18.jpeg"
+                            class="w-full h-full object-cover"
+                        >
+                            <source src="madu sarang.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
                     </div>
-                    <div>
-                        <label class="block text-xs font-bold text-honey-950 mb-1">Nama Penulis</label>
-                        <input type="text" id="art-author" required placeholder="Nama Anda / Tim Alam Lebah" class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
+                    <div class="p-6">
+                        <span class="text-xs font-bold uppercase tracking-wider text-nectar-400">Video Panen Sarang</span>
+                        <h3 class="text-xl font-bold text-white mt-1">Tekstur Sarang Madu Segar dari Hutan</h3>
+                        <p class="text-sm text-cream-200/80 mt-2 leading-relaxed">
+                            Rekaman langsung sarang lebah hutan Bima-Sumbawa yang masih dipenuhi cairan madu kental sebelum dikemas ke dalam toples kaca.
+                        </p>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-honey-950 mb-1">URL Gambar Sampul (Opsional)</label>
-                    <input type="url" id="art-image" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600">
+
+                <!-- Photo Grid Pilihan Terbaik & Dokumentasi Lengkap (Kanan) -->
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="bukaLightbox('madu Bima (3)_3.jpeg', 'Kilau Nektar Hutan Liar — Buih halus alami bukti madu mentah aktif')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="madu Bima (3)_3.jpeg" 
+                            alt="Kilau Madu Hutan Asli di Bawah Sinar Matahari"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Kilau+Madu+Hutan';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Kilau Nektar Hutan Liar</p>
+                                <p class="text-xs text-cream-200">Klik untuk perbesar foto</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('madu Bima (6)_2.jpeg', 'Toples Kaca Madu Sarang — Sarang utuh 700g & 1kg dalam toples kaca')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="madu Bima (6)_2.jpeg" 
+                            alt="Toples Kaca Madu Sarang Alam Lebah"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Toples+Madu+Sarang';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Toples Kaca Madu Sarang</p>
+                                <p class="text-xs text-cream-200">Sarang utuh 700g & 1kg dalam toples kaca</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('WhatsApp Image 2026-12-11 at 17.07.18 (1).jpeg', 'Stok Botol Swing-Top Bersegel Resmi Alam Lebah')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="WhatsApp Image 2026-12-11 at 17.07.18 (1).jpeg" 
+                            alt="Stok Botol Madu Hutan Asli Bima-Sumbawa"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Stok+Botol+Madu';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Botol Kaca Swing-Top Bersegel</p>
+                                <p class="text-xs text-cream-200">Segel shrink-wrap higienis siap kirim</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('WhatsApp Image 2026-12-11 at 17.07.19 (1).jpeg', 'Koleksi Panen Madu Hutan Bima-Sumbawa Bersegel')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="WhatsApp Image 2026-12-11 at 17.07.19 (1).jpeg" 
+                            alt="Koleksi Botol Madu Hutan Asli Alam Lebah"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Koleksi+Panen';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Hasil Panen Pemburu Tradisional</p>
+                                <p class="text-xs text-cream-200">Madu hutan murni tanpa campuran</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('madu 3.jpeg', 'Kemasan Kotak Sarang Madu Hutan Berlabel Resmi')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="madu 3.jpeg" 
+                            alt="Kemasan Kotak Madu Sarang Alam Lebah"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Sarang+Madu+Hutan';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Sarang Madu Hutan Pilihan</p>
+                                <p class="text-xs text-cream-200">Kaya propolis dan bee pollen alami</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('WhatsApp Image 2026-12-11 at 17.07.19.jpeg', 'Standar Pengiriman Aman dengan Bubble Wrap Tebal & Stiker Fragile')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="WhatsApp Image 2026-12-11 at 17.07.19.jpeg" 
+                            alt="Pengemasan Aman Bubble Wrap Tebal"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Pengemasan+Aman';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Standar Pengiriman Aman</p>
+                                <p class="text-xs text-cream-200">Bubble wrap tebal & stiker fragile siap kirim</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('madu Bima (5)_3.jpeg', 'Perbandingan Tiga Ukuran Kemasan Botol: 1 Kg (Kiri), 700 Gram (Tengah), dan 300 Gram (Kanan)')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="madu Bima (5)_3.jpeg" 
+                            alt="Perbandingan Ukuran Botol 1kg, 700g, dan 300g"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=3+Ukuran+Botol';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Perbandingan 3 Ukuran Botol</p>
+                                <p class="text-xs text-cream-200">1 Kg (Kiri) • 700 Gram (Tengah) • 300 Gram (Kanan)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div onclick="bukaLightbox('madu Bima (2)_3.jpeg', 'Detail Botol Swing-Top Bersegel & Kilau Nektar Hutan Bima-Sumbawa')" class="cursor-pointer group relative rounded-2xl overflow-hidden bg-forest-800 border border-forest-700 aspect-[4/3]">
+                        <img 
+                            src="madu Bima (2)_3.jpeg" 
+                            alt="Kolase Detail Kemasan & Buih Alami Madu Hutan"
+                            onerror="this.onerror=null;this.src='https://placehold.co/600x450/1E4635/FCF9F2?text=Detail+Kemasan';"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-4">
+                            <div>
+                                <p class="text-sm font-bold text-white">Kolase Detail Segel & Nektar</p>
+                                <p class="text-xs text-cream-200">Tutup kedap swing-top dengan segel pengaman</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs font-bold text-honey-950 mb-1">Isi Artikel</label>
-                    <textarea id="art-content" rows="6" required placeholder="Tuliskan informasi lengkap, edukasi, atau kisah panen madu di sini..." class="w-full px-4 py-3 rounded-xl bg-white border border-honey-200 text-sm focus:outline-none focus:border-honey-600"></textarea>
-                </div>
-                <div class="pt-2 flex justify-end gap-3">
-                    <button type="button" onclick="closeArticleEditor()" class="px-5 py-2.5 rounded-full text-xs font-semibold text-honey-900 hover:bg-honey-100">Batal</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-full text-xs font-bold bg-honey-600 hover:bg-honey-700 text-white shadow-md">Terbitkan Sekarang</button>
-                </div>
-            </form>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <!-- 4. Shopping Cart Slide-Over Drawer -->
-    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
-        <div onclick="toggleCart()" class="absolute inset-0 bg-honey-950/50 backdrop-blur-xs"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-l border-honey-200">
-            <!-- Header -->
-            <div class="p-6 bg-white border-b border-honey-200 flex items-center justify-between">
-                <h3 class="font-serif text-xl font-bold text-honey-950">Keranjang Belanja</h3>
-                <button onclick="toggleCart()" class="p-1.5 rounded-full hover:bg-honey-100 text-honey-900">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-
-            <!-- Cart Items -->
-            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- Rendered via JS -->
-            </div>
-
-            <!-- Checkout Form & Summary -->
-            <div id="cart-footer" class="p-6 bg-white border-t border-honey-200 space-y-4">
-                <div class="flex justify-between items-center text-sm">
-                    <span class="text-honey-800">Subtotal Produk</span>
-                    <span id="cart-subtotal" class="font-serif text-xl font-bold text-honey-950">Rp 0</span>
+    <!-- KERANJANG & PEMESANAN WHATSAPP -->
+    <section id="keranjang" class="py-16 sm:py-24 bg-cream-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-cream-50 rounded-3xl shadow-honey border border-cream-300 p-6 sm:p-10">
+                <div class="text-center mb-8">
+                    <span class="text-xs font-bold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">
+                        Keranjang Pesanan
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-3">
+                        Ringkasan Pesanan Alam Lebah
+                    </h2>
+                    <p class="text-sm sm:text-base text-nectar-900/75 mt-2">
+                        Atur jumlah kemasan pilihan Anda dan kirim pesanan langsung ke WhatsApp resmi <strong>081315999664</strong>.
+                    </p>
                 </div>
 
-                <form id="checkout-form" onsubmit="processCheckout(event)" class="space-y-3 pt-2 border-t border-honey-100 hidden">
-                    <input type="text" id="cust-name" required placeholder="Nama Lengkap Penerima" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-honey-200 text-xs focus:outline-none focus:border-honey-600">
-                    <input type="tel" id="cust-phone" required placeholder="Nomor WhatsApp (08...)" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-honey-200 text-xs focus:outline-none focus:border-honey-600">
-                    <textarea id="cust-address" rows="2" required placeholder="Alamat Pengiriman Lengkap" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-honey-200 text-xs focus:outline-none focus:border-honey-600"></textarea>
-                    <button type="submit" class="w-full py-3 rounded-full bg-honey-600 hover:bg-honey-700 text-white text-xs font-bold shadow-md transition-all">
-                        Konfirmasi Pesanan Sekarang
+                <!-- Daftar Item Keranjang -->
+                <div id="cartItemsContainer" class="space-y-3 mb-6">
+                    <!-- Diisi via JavaScript -->
+                </div>
+
+                <!-- Total & Form Data Pembeli -->
+                <form id="whatsappOrderForm" onsubmit="kirimOrderWhatsApp(event)" class="space-y-6 pt-6 border-t border-cream-300">
+                    <div class="bg-forest-100/80 border border-forest-200 rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-forest-800">Total Estimasi Pesanan</p>
+                            <p id="cartTotalItemsText" class="text-sm text-forest-900 font-medium mt-0.5">0 item dipilih</p>
+                        </div>
+                        <div class="text-left sm:text-right">
+                            <p id="cartGrandTotal" class="text-3xl font-extrabold text-nectar-600">Rp 0</p>
+                            <p class="text-xs text-forest-700">*Belum termasuk ongkos kirim</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="buyerName" class="block text-sm font-semibold text-forest-900 mb-2">Nama Penerima</label>
+                            <input type="text" id="buyerName" required placeholder="Contoh: Ibu Rina / Pak Ahmad"
+                                class="w-full px-4 py-3 rounded-xl border border-cream-300 bg-white focus:outline-none focus:ring-2 focus:ring-nectar-500 text-sm">
+                        </div>
+                        <div>
+                            <label for="buyerAddress" class="block text-sm font-semibold text-forest-900 mb-2">Kota & Alamat Lengkap</label>
+                            <input type="text" id="buyerAddress" required placeholder="Contoh: Kec. Ciracas, Jakarta Timur"
+                                class="w-full px-4 py-3 rounded-xl border border-cream-300 bg-white focus:outline-none focus:ring-2 focus:ring-nectar-500 text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-forest-800 to-forest-600 hover:from-forest-900 hover:to-forest-700 text-white font-bold text-base shadow-forest transition-all flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6 text-nectar-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span>Kirim Pesanan via WhatsApp (081315999664)</span>
                     </button>
                 </form>
 
-                <button id="show-checkout-btn" onclick="showCheckoutForm()" class="w-full py-3 rounded-full bg-honey-950 hover:bg-honey-800 text-cream text-xs font-bold transition-all">
-                    Lanjut ke Pengiriman
-                </button>
+                <!-- Pesan Peringatan Jika Keranjang Kosong -->
+                <div id="emptyCartNotice" class="hidden mt-4 p-4 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-sm font-medium text-center">
+                    Silakan pilih minimal 1 kemasan produk pada bagian katalog di atas terlebih dahulu.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK RESMI & MEDIA SOSIAL -->
+    <section id="kontak" class="py-16 sm:py-20 bg-cream-50 border-t border-cream-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-nectar-600 bg-cream-200 px-3.5 py-1.5 rounded-full">
+                    Hubungi & Ikuti Kami
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-4">
+                    Kontak Resmi Alam Lebah
+                </h2>
+                <p class="text-sm sm:text-base text-nectar-900/75 mt-2">
+                    Konsultasi manfaat madu hutan, cek stok panen terbaru, atau pemesanan langsung melalui kanal resmi kami berikut ini.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6281315999664" target="_blank" rel="noopener noreferrer"
+                   class="group bg-cream-100 hover:bg-forest-800 p-6 rounded-3xl border border-cream-300 hover:border-forest-800 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-forest-800 group-hover:bg-nectar-400 text-white group-hover:text-nectar-900 flex items-center justify-center mb-4 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-forest-600 group-hover:text-nectar-400">WhatsApp Resmi</p>
+                    <h3 class="text-xl font-bold text-forest-900 group-hover:text-white mt-1">081315999664</h3>
+                    <p class="text-xs text-nectar-800 group-hover:text-cream-200 mt-2">Chat cepat pemesanan & konsultasi →</p>
+                </a>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/alam.lebah" target="_blank" rel="noopener noreferrer"
+                   class="group bg-cream-100 hover:bg-forest-800 p-6 rounded-3xl border border-cream-300 hover:border-forest-800 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-nectar-500 group-hover:bg-nectar-400 text-white group-hover:text-nectar-900 flex items-center justify-center mb-4 transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-nectar-600 group-hover:text-nectar-400">Instagram</p>
+                    <h3 class="text-xl font-bold text-forest-900 group-hover:text-white mt-1">@alam.lebah</h3>
+                    <p class="text-xs text-nectar-800 group-hover:text-cream-200 mt-2">Lihat cerita panen & testimoni →</p>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://facebook.com/alam.lebah" target="_blank" rel="noopener noreferrer"
+                   class="group bg-cream-100 hover:bg-forest-800 p-6 rounded-3xl border border-cream-300 hover:border-forest-800 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-forest-600 group-hover:bg-nectar-400 text-white group-hover:text-nectar-900 flex items-center justify-center mb-4 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-forest-600 group-hover:text-nectar-400">Facebook</p>
+                    <h3 class="text-xl font-bold text-forest-900 group-hover:text-white mt-1">alam.lebah</h3>
+                    <p class="text-xs text-nectar-800 group-hover:text-cream-200 mt-2">Kunjungi halaman Facebook resmi →</p>
+                </a>
+
+                <!-- TikTok -->
+                <a href="https://tiktok.com/@alam.lebah" target="_blank" rel="noopener noreferrer"
+                   class="group bg-cream-100 hover:bg-forest-800 p-6 rounded-3xl border border-cream-300 hover:border-forest-800 transition-all shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-nectar-900 group-hover:bg-nectar-400 text-white group-hover:text-nectar-900 flex items-center justify-center mb-4 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-nectar-700 group-hover:text-nectar-400">TikTok</p>
+                    <h3 class="text-xl font-bold text-forest-900 group-hover:text-white mt-1">@alam.lebah</h3>
+                    <p class="text-xs text-nectar-800 group-hover:text-cream-200 mt-2">Tonton video panen & packing →</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER DENGAN IDENTITAS LENGKAP ALAM LEBAH -->
+    <footer class="bg-forest-900 text-cream-100 py-12 border-t border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="flex flex-wrap items-center gap-4">
+                    <div class="bg-white rounded-2xl px-4 py-2.5 shadow-md flex items-center gap-3">
+                        <div class="w-28 sm:w-32 flex items-center">
+                            <img 
+                                src="madu Bima (1)_5.jpeg" 
+                                alt="Identitas Brand Alam Lebah" 
+                                onerror="handleWideLogoError(this)"
+                                class="w-full h-auto object-contain"
+                            >
+                        </div>
+                        <div class="h-11 w-11 rounded-full overflow-hidden border-2 border-nectar-500 bg-cream-50 shrink-0">
+                            <img 
+                                src="Gemini_Generated_Image_cggc6fcggc6fcggc_2.jpeg" 
+                                alt="Stempel Bulat Resmi Alam Lebah" 
+                                onerror="handleRoundLogoError(this)"
+                                class="w-full h-full object-cover rounded-full"
+                            >
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-fraunces-only text-2xl font-bold text-white block">Alam Lebah</span>
+                        <p class="text-sm text-cream-200/85 mt-1 max-w-md">
+                            Setiap tetes Alam Lebah dipanen langsung oleh pemburu madu hutan tradisional di Bima-Sumbawa.
+                        </p>
+                    </div>
+                </div>
+                <div class="text-sm text-cream-200/85 space-y-1 md:text-right">
+                    <p class="font-semibold text-white">WA: 081315999664 • IG / FB / TikTok: alam.lebah</p>
+                    <p>Madu Botol Peras: 300g (130rb) • 700g (230rb) • 1kg (320rb)</p>
+                    <p>Madu Sarang Kaca: 700g (250rb) • 1kg (350rb)</p>
+                </div>
+            </div>
+            <div class="mt-8 pt-6 border-t border-forest-800 text-xs text-cream-300/70 flex flex-col sm:flex-row justify-between gap-2">
+                <p>&copy; 2026 Alam Lebah — Madu Hutan Asli Bima-Sumbawa. Seluruh hak cipta dilindungi.</p>
+                <p>Dilindungi Sistem Verifikasi QR Barcode Nomor Seri</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Lightbox untuk Perbesar Foto Galeri -->
+    <div id="galleryLightbox" onclick="tutupLightbox()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-xs flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-3xl w-full bg-forest-900 rounded-3xl overflow-hidden border border-forest-700 shadow-2xl">
+            <button type="button" onclick="tutupLightbox()" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white font-bold flex items-center justify-center">
+                ✕
+            </button>
+            <img id="lightboxImg" src="" alt="Pratinjau Foto Galeri" class="w-full max-h-[75vh] object-contain bg-black">
+            <div class="p-4 text-center">
+                <p id="lightboxCaption" class="text-sm font-semibold text-cream-100"></p>
             </div>
         </div>
     </div>
 
-        <!-- Floating Font Style Switcher -->
-    <div id="font-switcher" class="fixed bottom-5 left-5 z-40 bg-white/95 backdrop-blur-md border border-honey-200 rounded-2xl shadow-lg p-3 max-w-xs text-xs">
-        <div class="flex items-center justify-between gap-4 mb-2">
-            <span class="font-bold text-honey-950 uppercase tracking-wider text-[10px]">Gaya Tipografi Brand</span>
-            <button onclick="document.getElementById('font-switcher-body').classList.toggle('hidden')" class="text-honey-700 hover:text-honey-950 font-semibold text-[11px]">Ubah</button>
-        </div>
-        <div id="font-switcher-body" class="space-y-1.5">
-            <button onclick="setFontPair('Fraunces', 'Plus Jakarta Sans', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-950 text-cream transition-all">
-                <span class="font-semibold block">Fraunces + Plus Jakarta Sans</span>
-                <span class="text-[10px] opacity-80 block">Hangat, craft, berkelas (Raw honey)</span>
-            </button>
-            <button onclick="setFontPair('Cormorant Garamond', 'Plus Jakarta Sans', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all">
-                <span class="font-semibold block">Cormorant Garamond + Plus Jakarta Sans</span>
-                <span class="text-[10px] opacity-75 block">Halus, label butik/apotek Eropa</span>
-            </button>
-            <button onclick="setFontPair('Playfair Display', 'Inter', this)" class="font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all">
-                <span class="font-semibold block">Playfair Display + Inter</span>
-                <span class="text-[10px] opacity-75 block">Tegas, modern, fokus konversi</span>
-            </button>
-        </div>
-    </div>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6281315999664?text=Halo%20Alam%20Lebah%20Bima-Sumbawa,%20saya%20ingin%20bertanya%20tentang%20produk%20madu%20hutannya." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Chat WhatsApp Alam Lebah"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-forest-800 hover:bg-forest-700 text-white px-4 py-3.5 rounded-full shadow-xl border border-forest-600 transition-transform hover:scale-105">
+        <svg class="w-6 h-6 text-nectar-400" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span class="text-sm font-bold hidden sm:inline">Chat WA: 081315999664</span>
+    </a>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-honey-950 text-cream px-5 py-3 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2.5 border border-honey-800">
-        <span class="w-2 h-2 rounded-full bg-honey-400"></span>
-        <span id="toast-msg">Berhasil ditambahkan</span>
+    <!-- Toast Notifikasi -->
+    <div id="toastNotif" class="fixed bottom-20 right-5 z-50 hidden bg-nectar-900 text-cream-50 px-4 py-3 rounded-2xl shadow-lg border border-nectar-500 text-xs sm:text-sm font-semibold">
+        ✓ Produk ditambahkan ke keranjang
     </div>
 
     <script>
-        // ================= DATA PRODUK =================
-        const products = [
-            {
-                id: 1,
-                name: "Madu Hutan Sumbawa",
-                category: "Madu Hutan",
-                origin: "Hutan Pedalaman Sumbawa, NTB",
-                basePrice: 85000,
-                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=700&q=80",
-                desc: "Dipanen dari lebah liar Apis dorsata yang menghisap nektar multiflora hutan Sumbawa. Memiliki aroma khas floral kuat dan rasa manis sedikit asam menyegarkan."
-            },
-            {
-                id: 2,
-                name: "Madu Nektar Kaliandra",
-                category: "Madu Ternak",
-                origin: "Lereng Gunung Merbabu, Jawa Tengah",
-                basePrice: 78000,
-                image: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=700&q=80",
-                desc: "Madu monoflora berwarna kuning keemasan cerah dengan tekstur lembut dan cepat mengkristal alami karena kandungan glukosa dan bee pollen yang tinggi."
-            },
-            {
-                id: 3,
-                name: "Madu Klanceng (Trigona)",
-                category: "Trigona & Herbal",
-                origin: "Pegunungan Menoreh, Yogyakarta",
-                basePrice: 125000,
-                image: "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=700&q=80",
-                desc: "Dihasilkan oleh lebah tanpa sengat (stingless bee) dalam kantung propolis. Cita rasa asam-manis eksotis dengan kandungan antioksidan dan polifenol tertinggi."
-            },
-            {
-                id: 4,
-                name: "Madu Hutan Pelawan",
-                category: "Madu Hutan",
-                origin: "Hutan Bangka Tengah, Kep. Bangka Belitung",
-                basePrice: 135000,
-                image: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=700&q=80",
-                desc: "Madu langka musim penghujan dari bunga pohon Pelawan. Dikenal dengan rasa pahit-manis yang elegan dan berkhasiat menjaga stamina tubuh."
-            },
-            {
-                id: 5,
-                name: "Madu Bunga Randu",
-                category: "Madu Ternak",
-                origin: "Perkebunan Randu Pati, Jawa Tengah",
-                basePrice: 70000,
-                image: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=700&q=80",
-                desc: "Madu bertekstur ringan dengan rasa manis lembut yang disukai anak-anak maupun dewasa. Sangat cocok sebagai pemanis alami teh herbal dan sarapan."
-            },
-            {
-                id: 6,
-                name: "Raw Honey + Royal Jelly",
-                category: "Trigona & Herbal",
-                origin: "Dataran Tinggi Malang, Jawa Timur",
-                basePrice: 145000,
-                image: "https://images.unsplash.com/photo-1508747703725-719777637510?auto=format&fit=crop&w=700&q=80",
-                desc: "Perpaduan madu murni mentah dengan royal jelly segar untuk mendukung regenerasi sel, imunitas, dan vitalitas harian secara optimal."
+        // ==========================================
+        // 0. LIGHTBOX GALERI FOTO
+        // ==========================================
+        function bukaLightbox(src, caption) {
+            const modal = document.getElementById('galleryLightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            modal.classList.remove('hidden');
+        }
+
+        function tutupLightbox() {
+            document.getElementById('galleryLightbox').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 1. AUTO-CROP PRESISI GAMBAR 3 UKURAN BOTOL
+        // Kiri: 1 kg | Tengah: 700 gram | Kanan: 300 gram
+        // ==========================================
+        function cropTigaUkuranBotol() {
+            const sourceImg = new Image();
+            sourceImg.src = 'madu Bima (5)_3.jpeg';
+            sourceImg.onload = function () {
+                const w = sourceImg.naturalWidth;
+                const h = sourceImg.naturalHeight;
+                if (!w || !h) return;
+
+                // Definisi area potong presisi pada foto madu Bima (5)_3.jpeg:
+                // - Kiri (1 kg): x dari 11% hingga 45%, y dari 12% hingga 95%
+                // - Tengah (700 gram): x dari 43% hingga 69%, y dari 22% hingga 93%
+                // - Kanan (300 gram): x dari 66% hingga 91%, y dari 37% hingga 90%
+                const crops = [
+                    { elId: 'img-botol-1000', sx: w * 0.11, sy: h * 0.12, sw: w * 0.34, sh: h * 0.83 },
+                    { elId: 'img-botol-700',  sx: w * 0.43, sy: h * 0.22, sw: w * 0.26, sh: h * 0.71 },
+                    { elId: 'img-botol-300',  sx: w * 0.66, sy: h * 0.37, sw: w * 0.25, sh: h * 0.53 }
+                ];
+
+                crops.forEach(item => {
+                    try {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.round(item.sw);
+                        canvas.height = Math.round(item.sh);
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(
+                            sourceImg,
+                            item.sx, item.sy, item.sw, item.sh,
+                            0, 0, canvas.width, canvas.height
+                        );
+                        const el = document.getElementById(item.elId);
+                        if (el) {
+                            el.src = canvas.toDataURL('image/jpeg', 0.92);
+                            el.classList.remove('object-left', 'object-right', 'object-center');
+                            el.classList.add('object-contain', 'p-2');
+                        }
+                    } catch (e) {
+                        // Fallback otomatis tetap memakai CSS object-position jika canvas dibatasi
+                    }
+                });
+            };
+        }
+
+        // ==========================================
+        // 2. SISTEM KERANJANG & ORDER WHATSAPP
+        // ==========================================
+        let cart = [
+            { id: 'botol-700', name: 'Madu Botol Murni (700 gram)', price: 230000, qty: 1 }
+        ];
+
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        function showToast(pesan) {
+            const toast = document.getElementById('toastNotif');
+            toast.textContent = pesan;
+            toast.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        function tambahKeKeranjang(id, name, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name, price, qty: 1 });
             }
-        ];
+            renderCart();
+            showToast(`✓ ${name} ditambahkan ke keranjang`);
+        }
 
-        const weightMultipliers = [
-            { label: "250g", mult: 1 },
-            { label: "500g", mult: 1.85 },
-            { label: "1kg", mult: 3.5 }
-        ];
-
-        // ================= DATA ARTIKEL DEFAULT =================
-        const defaultArticles = [
-            {
-                id: 101,
-                title: "Mengapa Madu Murni Bisa Mengkristal dan Berbuih? Ini Penjelasan Ilmiahnya",
-                category: "Edukasi Madu",
-                author: "Dr. Rina Kusuma (Peneliti Pangan)",
-                date: "14 Mei 2026",
-                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80",
-                content: "Banyak konsumen mengira madu yang mengkristal atau mengeluarkan buih gas adalah madu palsu yang dicampur gula. Faktanya, kristalisasi adalah proses alami yang membuktikan kemurnian madu mentah (raw honey).
-
-Madu merupakan larutan gula lewat jenuh yang terdiri dari glukosa dan fruktosa. Madu dengan kadar glukosa tinggi seperti madu Kaliandra akan lebih cepat membentuk kristal halus pada suhu sejuk.
-
-Sementara itu, gas dan buih tipis di permukaan menandakan bahwa enzim diastase dan ragi alami di dalam madu masih hidup karena tidak melalui proses pemanasan (pasteurisasi)."
-            },
-            {
-                id: 102,
-                title: "Peran Krusial Lebah Tanpa Sengat (Trigona) bagi Ekosistem & Imunitas",
-                category: "Konservasi",
-                author: "Arman Pratama",
-                date: "02 Juni 2026",
-                image: "https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=800&q=80",
-                content: "Berbeda dengan lebah madu pada umumnya yang menyimpan madu di sisiran lilin heksagonal, lebah Trigona (Klanceng) menyimpan madunya di dalam pot-pot kecil yang terbuat dari propolis murni.
-
-Karena bersentuhan langsung dengan propolis resin tumbuhan, madu Trigona menyerap senyawa flavonoid dan asam fenolat jauh lebih tinggi. Di alam, ukuran tubuhnya yang kecil membuat lebah ini sangat efektif menyerbuki bunga tanaman pangan berukuran mikro."
-            },
-            {
-                id: 103,
-                title: "Waktu Terbaik Mengonsumsi Madu Mentah untuk Penyerapan Nutrisi Maksimal",
-                category: "Kesehatan",
-                author: "Tim Nutrisi Alam Lebah",
-                date: "20 Juni 2026",
-                image: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=800&q=80",
-                content: "Mengonsumsi satu sendok makan madu murni di pagi hari saat perut kosong dengan air hangat suam-suam kuku (bukan air mendidih) membantu menyiapkan sistem pencernaan dan memberikan energi cepat tanpa lonjakan gula darah ekstrem.
-
-Hindari mencampur madu mentah ke dalam air bersuhu di atas 45°C karena panas berlebih dapat merusak struktur enzim dan vitamin alami di dalamnya."
+        function ubahQty(id, delta) {
+            const idx = cart.findIndex(item => item.id === id);
+            if (idx !== -1) {
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) {
+                    cart.splice(idx, 1);
+                }
+                renderCart();
             }
-        ];
+        }
 
-        // ================= STATE =================
-        let currentProductFilter = 'Semua';
-        let currentArticleFilter = 'Semua';
-        let selectedProduct = null;
-        let selectedWeightIdx = 0;
-        let cart = JSON.parse(localStorage.getItem('alamlebah_cart')) || [];
-        let articles = JSON.parse(localStorage.getItem('alamlebah_articles')) || defaultArticles;
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('navCartBadge');
+            const totalItemsText = document.getElementById('cartTotalItemsText');
+            const grandTotalEl = document.getElementById('cartGrandTotal');
 
-        // ================= FORMATTER =================
-        const formatIDR = (num) => {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
-        };
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
-        const showToast = (msg) => {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2800);
-        };
+            badge.textContent = totalQty;
+            totalItemsText.textContent = `${totalQty} kemasan dipilih`;
+            grandTotalEl.textContent = formatRupiah(totalPrice);
 
-        // ================= RENDER PRODUK =================
-        function renderProducts() {
-            const grid = document.getElementById('product-grid');
-            const filtered = currentProductFilter === 'Semua'
-                ? products
-                : products.filter(p => p.category === currentProductFilter);
-
-            grid.innerHTML = filtered.map(p => `
-                <div class="group bg-cream rounded-3xl border border-honey-200/70 overflow-hidden hover:shadow-xl hover:shadow-honey-900/5 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="relative h-60 overflow-hidden bg-honey-100">
-                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-cream/95 text-honey-950 text-[11px] font-bold shadow-xs">${p.category}</span>
-                        </div>
-                        <div class="p-6">
-                            <p class="text-[11px] font-semibold text-honey-600 uppercase tracking-wider">${p.origin}</p>
-                            <h3 class="font-serif text-xl font-bold text-honey-950 mt-1">${p.name}</h3>
-                            <p class="text-xs text-honey-900/75 mt-2 line-clamp-2 leading-relaxed">${p.desc}</p>
-                        </div>
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="p-6 rounded-2xl bg-cream-100 border border-dashed border-cream-300 text-center text-sm text-nectar-800">
+                        Keranjang pesanan masih kosong. Silakan pilih produk madu di atas.
                     </div>
-                    <div class="px-6 pb-6 pt-3 border-t border-honey-200/50 flex items-center justify-between">
-                        <div>
-                            <span class="text-[11px] text-honey-800 block">Mulai dari (250g)</span>
-                            <span class="font-serif text-lg font-bold text-honey-950">${formatIDR(p.basePrice)}</span>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white border border-cream-300">
+                    <div>
+                        <p class="font-bold text-forest-900 text-sm sm:text-base">${item.name}</p>
+                        <p class="text-xs text-nectar-600 font-semibold">${formatRupiah(item.price)} / kemasan</p>
+                    </div>
+                    <div class="flex items-center justify-between sm:justify-end gap-4">
+                        <div class="inline-flex items-center rounded-xl border border-cream-300 bg-cream-50">
+                            <button type="button" onclick="ubahQty('${item.id}', -1)" class="w-8 h-8 font-bold text-forest-900 hover:bg-cream-200 rounded-l-xl">-</button>
+                            <span class="px-3 text-sm font-bold text-forest-900">${item.qty}</span>
+                            <button type="button" onclick="ubahQty('${item.id}', 1)" class="w-8 h-8 font-bold text-forest-900 hover:bg-cream-200 rounded-r-xl">+</button>
                         </div>
-                        <button onclick="openProductModal(${p.id})" class="px-4 py-2.5 rounded-full bg-honey-950 hover:bg-honey-700 text-cream text-xs font-semibold transition-colors">
-                            Pilih Ukuran
-                        </button>
+                        <p class="font-extrabold text-forest-900 text-sm sm:text-base min-w-[110px] text-right">
+                            ${formatRupiah(item.price * item.qty)}
+                        </p>
                     </div>
                 </div>
             `).join('');
         }
 
-        function filterProducts(cat) {
-            currentProductFilter = cat;
-            document.querySelectorAll('.prod-filter-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = "prod-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-honey-950 text-cream transition-all";
-                } else {
-                    btn.className = "prod-filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-honey-50 text-honey-900 hover:bg-honey-100 border border-honey-200 transition-all";
-                }
-            });
-            renderProducts();
-        }
-
-        // ================= MODAL DETAIL PRODUK =================
-        function openProductModal(id) {
-            selectedProduct = products.find(p => p.id === id);
-            selectedWeightIdx = 0;
-            if (!selectedProduct) return;
-
-            document.getElementById('modal-prod-img').src = selectedProduct.image;
-            document.getElementById('modal-prod-cat').textContent = selectedProduct.category;
-            document.getElementById('modal-prod-title').textContent = selectedProduct.name;
-            document.getElementById('modal-prod-origin').textContent = "Asal Panen: " + selectedProduct.origin;
-            document.getElementById('modal-prod-desc').textContent = selectedProduct.desc;
-
-            renderWeightOptions();
-            const modal = document.getElementById('product-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function renderWeightOptions() {
-            const container = document.getElementById('weight-options');
-            container.innerHTML = weightMultipliers.map((w, idx) => `
-                <button type="button" onclick="selectWeight(${idx})" class="py-2 px-3 rounded-xl text-xs font-bold border transition-all ${idx === selectedWeightIdx ? 'bg-honey-600 text-white border-honey-600 shadow-xs' : 'bg-white text-honey-950 border-honey-200 hover:bg-honey-100'}">
-                    ${w.label}
-                </button>
-            `).join('');
-
-            const price = Math.round((selectedProduct.basePrice * weightMultipliers[selectedWeightIdx].mult) / 1000) * 1000;
-            document.getElementById('modal-prod-price').textContent = formatIDR(price);
-        }
-
-        function selectWeight(idx) {
-            selectedWeightIdx = idx;
-            renderWeightOptions();
-        }
-
-        function closeProductModal() {
-            const modal = document.getElementById('product-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function confirmAddToCart() {
-            if (!selectedProduct) return;
-            const weightObj = weightMultipliers[selectedWeightIdx];
-            const finalPrice = Math.round((selectedProduct.basePrice * weightObj.mult) / 1000) * 1000;
-            const itemKey = `${selectedProduct.id}-${weightObj.label}`;
-
-            const existing = cart.find(c => c.key === itemKey);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({
-                    key: itemKey,
-                    id: selectedProduct.id,
-                    name: selectedProduct.name,
-                    weight: weightObj.label,
-                    price: finalPrice,
-                    image: selectedProduct.image,
-                    qty: 1
-                });
-            }
-
-            saveCart();
-            closeProductModal();
-            showToast(`${selectedProduct.name} (${weightObj.label}) masuk keranjang`);
-        }
-
-        // ================= KERANJANG BELANJA =================
-        function saveCart() {
-            localStorage.setItem('alamlebah_cart', JSON.stringify(cart));
-            updateCartUI();
-        }
-
-        function updateCartUI() {
-            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cart-badge').textContent = totalQty;
-
-            const container = document.getElementById('cart-items-container');
-            const footer = document.getElementById('cart-footer');
-
+        function kirimOrderWhatsApp(e) {
+            e.preventDefault();
+            const notice = document.getElementById('emptyCartNotice');
             if (cart.length === 0) {
-                container.innerHTML = `
-                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
-                        <div class="w-16 h-16 rounded-full bg-honey-100 text-honey-600 flex items-center justify-center mb-4">
-                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                notice.classList.remove('hidden');
+                return;
+            }
+            notice.classList.add('hidden');
+
+            const nama = document.getElementById('buyerName').value.trim();
+            const alamat = document.getElementById('buyerAddress').value.trim();
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const rincian = cart.map((item, idx) =>
+                `${idx + 1}. ${item.name} x${item.qty} = ${formatRupiah(item.price * item.qty)}`
+            ).join('\n');
+
+            const pesanWA =
+`Halo *Alam Lebah Bima-Sumbawa*, saya ingin memesan madu hutan asli:
+
+*Data Pemesan:*
+• Nama: ${nama}
+• Alamat: ${alamat}
+
+*Rincian Pesanan:*
+${rincian}
+
+*Estimasi Total:* ${formatRupiah(totalPrice)}
+*(Mohon info ongkos kirim ke alamat saya)*
+
+Terima kasih!`;
+
+            const urlWA = `https://wa.me/6281315999664?text=${encodeURIComponent(pesanWA)}`;
+            window.open(urlWA, '_blank', 'noopener,noreferrer');
+        }
+
+        // ==========================================
+        // 3. SISTEM VERIFIKASI QR BARCODE & NOMOR SERI
+        // ==========================================
+        const STORAGE_KEY_SERIALS = 'alam_lebah_serial_registry_v2';
+
+        const defaultSerialDatabase = {
+            'AL-BMA-8801': {
+                varian: 'Madu Botol Murni (700 gram)',
+                lokasiPanen: 'Hutan Pedalaman Bima-Sumbawa, NTB',
+                scanCount: 0,
+                firstScanAt: null,
+                lastScanAt: null
+            },
+            'AL-BMA-8802': {
+                varian: 'Madu dengan Sarangnya (1 kg)',
+                lokasiPanen: 'Hutan Pegunungan Sumbawa, NTB',
+                scanCount: 1,
+                firstScanAt: '10 Des 2026, 14:22 WIB',
+                lastScanAt: '10 Des 2026, 14:22 WIB'
+            },
+            'AL-BMA-9999': {
+                varian: 'Madu Botol Murni (1 kg)',
+                lokasiPanen: 'Hutan Bima-Sumbawa, NTB',
+                scanCount: 4,
+                firstScanAt: '02 Des 2026, 09:15 WIB',
+                lastScanAt: '11 Des 2026, 11:40 WIB'
+            }
+        };
+
+        function getSerialDatabase() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_SERIALS);
+                if (!raw) {
+                    localStorage.setItem(STORAGE_KEY_SERIALS, JSON.stringify(defaultSerialDatabase));
+                    return JSON.parse(JSON.stringify(defaultSerialDatabase));
+                }
+                return JSON.parse(raw);
+            } catch (err) {
+                return JSON.parse(JSON.stringify(defaultSerialDatabase));
+            }
+        }
+
+        function saveSerialDatabase(db) {
+            try {
+                localStorage.setItem(STORAGE_KEY_SERIALS, JSON.stringify(db));
+            } catch (err) {}
+        }
+
+        function resetDemoSerials() {
+            localStorage.setItem(STORAGE_KEY_SERIALS, JSON.stringify(defaultSerialDatabase));
+            document.getElementById('hasilVerifikasiCard').classList.add('hidden');
+            showToast('✓ Data uji coba nomor seri berhasil di-reset');
+        }
+
+        function formatWaktuSekarang() {
+            const now = new Date();
+            return now.toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            }) + ', ' + now.toLocaleTimeString('id-ID', {
+                hour: '2-digit',
+                minute: '2-digit'
+            }) + ' WIB';
+        }
+
+        function prosesVerifikasiManual(e) {
+            e.preventDefault();
+            const code = document.getElementById('inputSerialCode').value.trim().toUpperCase();
+            if (code) {
+                verifikasiSerial(code);
+            }
+        }
+
+        function verifikasiSerial(rawCode) {
+            const code = rawCode.trim().toUpperCase();
+            document.getElementById('inputSerialCode').value = code;
+
+            const db = getSerialDatabase();
+            const waktuSekarang = formatWaktuSekarang();
+            const resultCard = document.getElementById('hasilVerifikasiCard');
+
+            const isValidFormat = /^AL-BMA-[A-Z0-9-]+$/.test(code);
+
+            if (!isValidFormat && !db[code]) {
+                resultCard.className = 'mt-6 rounded-2xl p-6 border-2 bg-red-50 border-red-400 text-red-950';
+                resultCard.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         </div>
-                        <p class="font-serif text-lg font-bold text-honey-950">Keranjang Masih Kosong</p>
-                        <p class="text-xs text-honey-800/75 mt-1 max-w-xs">Pilih madu murni favorit Anda dari katalog untuk mulai berbelanja.</p>
+                        <div class="flex-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-600 text-white text-xs font-extrabold uppercase">Kode Tidak Terdaftar</span>
+                            <h3 class="text-xl font-bold text-red-900 mt-1">Nomor Seri "${code}" Tidak Dikenali</h3>
+                            <p class="text-sm text-red-900/90 mt-1.5 leading-relaxed">
+                                Format nomor seri resmi Alam Lebah diawali dengan <strong>AL-BMA-...</strong>. Pastikan Anda memindai QR Code resmi pada kemasan Alam Lebah.
+                            </p>
+                        </div>
                     </div>
                 `;
-                footer.classList.add('hidden');
+                resultCard.classList.remove('hidden');
                 return;
             }
 
-            footer.classList.remove('hidden');
-            let subtotal = 0;
+            if (!db[code]) {
+                db[code] = {
+                    varian: 'Madu Hutan Asli Alam Lebah Bima-Sumbawa',
+                    lokasiPanen: 'Hutan Pedalaman Bima-Sumbawa, NTB',
+                    scanCount: 0,
+                    firstScanAt: null,
+                    lastScanAt: null
+                };
+            }
 
-            container.innerHTML = cart.map((item, index) => {
-                subtotal += item.price * item.qty;
-                return `
-                    <div class="flex gap-4 p-3.5 rounded-2xl bg-white border border-honey-200/70 items-center">
-                        <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover">
-                        <div class="flex-1 min-w-0">
-                            <h4 class="font-serif text-sm font-bold text-honey-950 truncate">${item.name}</h4>
-                            <span class="inline-block px-2 py-0.5 rounded bg-honey-100 text-honey-800 text-[10px] font-bold mt-0.5">${item.weight}</span>
-                            <p class="text-xs font-bold text-honey-700 mt-1">${formatIDR(item.price)}</p>
+            db[code].scanCount += 1;
+            if (!db[code].firstScanAt) {
+                db[code].firstScanAt = waktuSekarang;
+            }
+            db[code].lastScanAt = waktuSekarang;
+            saveSerialDatabase(db);
+
+            const data = db[code];
+            const count = data.scanCount;
+
+            if (count <= 2) {
+                resultCard.className = 'mt-6 rounded-2xl p-6 border-2 bg-forest-50 border-forest-600 text-forest-900';
+                resultCard.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-forest-800 text-nectar-400 flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <button onclick="changeQty(${index}, -1)" class="w-7 h-7 rounded-full bg-honey-100 hover:bg-honey-200 text-honey-950 font-bold text-xs">-</button>
-                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${index}, 1)" class="w-7 h-7 rounded-full bg-honey-100 hover:bg-honey-200 text-honey-950 font-bold text-xs">+</button>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="inline-block px-3 py-1 rounded-full bg-forest-800 text-white text-xs font-extrabold uppercase tracking-wider">
+                                    ✓ Produk Asli Terverifikasi
+                                </span>
+                                <span class="text-xs font-bold bg-forest-200 text-forest-900 px-3 py-1 rounded-full">
+                                    Pemindaian ke-${count} dari maks. 2x scan resmi
+                                </span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-forest-900 mt-2">
+                                Nomor Seri ${code} — Asli Alam Lebah
+                            </h3>
+                            <p class="text-sm text-forest-900/85 mt-1 leading-relaxed">
+                                Selamat! Kemasan ini adalah <strong>Madu Hutan Asli Bima-Sumbawa</strong> yang dipanen langsung oleh pemburu madu hutan tradisional Alam Lebah.
+                            </p>
+                            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 bg-white p-4 rounded-xl border border-forest-200 text-xs">
+                                <div><span class="text-nectar-700 font-semibold">Varian:</span> <strong class="text-forest-900">${data.varian}</strong></div>
+                                <div><span class="text-nectar-700 font-semibold">Asal Panen:</span> <strong class="text-forest-900">${data.lokasiPanen}</strong></div>
+                                <div><span class="text-nectar-700 font-semibold">Scan Pertama:</span> <strong class="text-forest-900">${data.firstScanAt}</strong></div>
+                                <div><span class="text-nectar-700 font-semibold">Status Keamanan:</span> <strong class="text-forest-700">Aman (${count}/2 Scan)</strong></div>
+                            </div>
                         </div>
                     </div>
                 `;
-            }).join('');
-
-            document.getElementById('cart-subtotal').textContent = formatIDR(subtotal);
-        }
-
-        function changeQty(index, delta) {
-            cart[index].qty += delta;
-            if (cart[index].qty <= 0) {
-                cart.splice(index, 1);
-            }
-            saveCart();
-        }
-
-        function toggleCart() {
-            const drawer = document.getElementById('cart-drawer');
-            drawer.classList.toggle('hidden');
-            document.getElementById('checkout-form').classList.add('hidden');
-            document.getElementById('show-checkout-btn').classList.remove('hidden');
-        }
-
-        function showCheckoutForm() {
-            document.getElementById('show-checkout-btn').classList.add('hidden');
-            document.getElementById('checkout-form').classList.remove('hidden');
-        }
-
-        function processCheckout(e) {
-            e.preventDefault();
-            const name = document.getElementById('cust-name').value;
-            cart = [];
-            saveCart();
-            toggleCart();
-            e.target.reset();
-            showToast(`Terima kasih ${name}! Pesanan madu Anda sedang diproses.`);
-        }
-
-        // ================= JURNAL & PUBLIKASI ARTIKEL =================
-        function renderArticles() {
-            const grid = document.getElementById('article-grid');
-            const filtered = currentArticleFilter === 'Semua'
-                ? articles
-                : articles.filter(a => a.category === currentArticleFilter);
-
-            grid.innerHTML = filtered.map(art => `
-                <article onclick="openArticleReader(${art.id})" class="cursor-pointer group bg-white rounded-3xl border border-honey-200/70 overflow-hidden hover:shadow-xl hover:shadow-honey-900/5 transition-all flex flex-col justify-between">
-                    <div>
-                        <div class="h-52 overflow-hidden bg-honey-100 relative">
-                            <img src="${art.image}" alt="${art.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-honey-950/85 text-cream text-[11px] font-semibold">${art.category}</span>
+            } else {
+                const laporWA = `https://wa.me/6281315999664?text=${encodeURIComponent(`Halo Alam Lebah, saya menemukan kode seri *${code}* yang terdeteksi sudah dipindai sebanyak *${count} kali* di website. Mohon bantuannya.`)}`;
+                resultCard.className = 'mt-6 rounded-2xl p-6 border-2 bg-red-50 border-red-500 text-red-950';
+                resultCard.innerHTML = `
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                         </div>
-                        <div class="p-6">
-                            <div class="flex items-center gap-2 text-[11px] text-honey-700 font-medium mb-2">
-                                <span>${art.date}</span>
-                                <span>•</span>
-                                <span class="truncate">${art.author}</span>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold uppercase tracking-wider">
+                                    ⚠ Peringatan: Terindikasi Tidak Asli / Duplikat
+                                </span>
+                                <span class="text-xs font-extrabold bg-red-200 text-red-900 px-3 py-1 rounded-full">
+                                    Sudah Dipindai ${count} Kali!
+                                </span>
                             </div>
-                            <h3 class="font-serif text-xl font-bold text-honey-950 group-hover:text-honey-600 transition-colors leading-snug">${art.title}</h3>
-                            <p class="text-xs text-honey-900/75 mt-3 line-clamp-3 leading-relaxed">${art.content}</p>
+                            <h3 class="text-xl sm:text-2xl font-bold text-red-900 mt-2">
+                                Nomor Seri ${code} Melewati Batas Scan Asli
+                            </h3>
+                            <p class="text-sm text-red-900/90 mt-1.5 leading-relaxed">
+                                Produk asli Alam Lebah hanya dipindai <strong>1–2 kali</strong>. Kode seri ini terdeteksi telah dipindai sebanyak <strong>${count} kali</strong> (pertama kali pada ${data.firstScanAt}). Waspada kemungkinan barcode digandakan atau kemasan isi ulang tidak resmi!
+                            </p>
+                            <div class="mt-4 flex flex-wrap items-center gap-3">
+                                <a href="${laporWA}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-colors">
+                                    <span>Laporkan & Konfirmasi ke WA Resmi (081315999664)</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
-                    <div class="px-6 pb-6 pt-2">
-                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-honey-700 group-hover:translate-x-1 transition-transform">
-                            Baca Selengkapnya
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-                        </span>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function filterArticles(cat) {
-            currentArticleFilter = cat;
-            document.querySelectorAll('.art-filter-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.className = "art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-honey-950 text-cream transition-all";
-                } else {
-                    btn.className = "art-filter-btn px-4 py-1.5 rounded-full text-xs font-semibold bg-white text-honey-900 border border-honey-200 hover:bg-honey-100 transition-all";
-                }
-            });
-            renderArticles();
-        }
-
-        function openArticleReader(id) {
-            const art = articles.find(a => a.id === id);
-            if (!art) return;
-
-            document.getElementById('reader-cat').textContent = art.category;
-            document.getElementById('reader-title').textContent = art.title;
-            document.getElementById('reader-author').textContent = "Oleh " + art.author;
-            document.getElementById('reader-date').textContent = art.date;
-            document.getElementById('reader-img').src = art.image;
-            document.getElementById('reader-content').textContent = art.content;
-
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeArticleReader() {
-            const modal = document.getElementById('article-reader-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function openArticleEditor() {
-            const modal = document.getElementById('article-editor-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeArticleEditor() {
-            const modal = document.getElementById('article-editor-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function publishArticle(e) {
-            e.preventDefault();
-            const title = document.getElementById('art-title').value.trim();
-            const category = document.getElementById('art-category').value;
-            const author = document.getElementById('art-author').value.trim();
-            const imageInput = document.getElementById('art-image').value.trim();
-            const content = document.getElementById('art-content').value.trim();
-
-            const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
-            const fallbackImg = "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?auto=format&fit=crop&w=800&q=80";
-
-            const newArticle = {
-                id: Date.now(),
-                title,
-                category,
-                author,
-                date: today,
-                image: imageInput || fallbackImg,
-                content
-            };
-
-            articles.unshift(newArticle);
-            localStorage.setItem('alamlebah_articles', JSON.stringify(articles));
-
-            e.target.reset();
-            closeArticleEditor();
-            filterArticles('Semua');
-            showToast('Artikel berhasil dipublikasikan ke Jurnal Alam Lebah!');
-        }
-
-                // ================= FONT PAIR SWITCHER =================
-        function setFontPair(heading, body, btnEl) {
-            document.documentElement.style.setProperty('--font-heading', `'${heading}'`);
-            document.documentElement.style.setProperty('--font-body', `'${body}'`);
-            document.querySelectorAll('.font-pair-btn').forEach(b => {
-                b.className = "font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-50 hover:bg-honey-100 text-honey-950 transition-all";
-            });
-            if (btnEl) {
-                btnEl.className = "font-pair-btn w-full text-left px-2.5 py-1.5 rounded-xl bg-honey-950 text-cream transition-all";
+                `;
             }
-            showToast(`Font diubah: ${heading} & ${body}`);
+
+            resultCard.classList.remove('hidden');
         }
 
-        // ================= INIT ==================
-        renderProducts();
-        renderArticles();
-        updateCartUI();
+        // ==========================================
+        // 4. GENERATOR QR CODE LABEL UNIK
+        // ==========================================
+        function getVerificationURL(serial) {
+            const baseUrl = window.location.href.split('?')[0].split('#')[0];
+            return `${baseUrl}?serial=${encodeURIComponent(serial)}#keaslian-qr`;
+        }
+
+        function generateQRBaru() {
+            const input = document.getElementById('adminSerialInput');
+            if (!input) return;
+            let serial = input.value.trim().toUpperCase();
+            if (!serial) {
+                serial = 'AL-BMA-2026-001';
+                input.value = serial;
+            }
+            const labelEl = document.getElementById('labelSerialDisplay');
+            if (labelEl) labelEl.textContent = serial;
+
+            const container = document.getElementById('qrCodeContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const targetUrl = getVerificationURL(serial);
+
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(container, {
+                    text: targetUrl,
+                    width: 148,
+                    height: 148,
+                    colorDark: '#132E22',
+                    colorLight: '#FFFFFF',
+                    correctLevel: QRCode.CorrectLevel.M
+                });
+            } else {
+                container.innerHTML = `<div class="p-4 text-xs font-mono text-forest-900">${serial}</div>`;
+            }
+        }
+
+        function simulasiScanQRLabel() {
+            const serial = document.getElementById('adminSerialInput').value.trim().toUpperCase();
+            verifikasiSerial(serial);
+            document.getElementById('hasilVerifikasiCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            cropTigaUkuranBotol();
+            renderCart();
+            generateQRBaru();
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const scannedSerial = urlParams.get('serial');
+            if (scannedSerial) {
+                document.getElementById('adminSerialInput').value = scannedSerial.toUpperCase();
+                generateQRBaru();
+                verifikasiSerial(scannedSerial);
+                setTimeout(() => {
+                    document.getElementById('keaslian-qr').scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            }
+        });
     </script>
 </body>
 </html>
